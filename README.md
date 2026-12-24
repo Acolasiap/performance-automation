@@ -12,8 +12,8 @@
 ## 当前状态
 
 - pyrt md5：`5eedc332c0153c22807301519d9f61e5`
-- app.asar md5：`7a5fb64d95f13898cc10379742ecea68`
-- 安装器 md5：`10e1ffe15ae05ea36fc7f34b53dd3a5a`
+- app.asar md5：`43356deaaa47dd9242b2d1639b1906f2`
+- 安装器 md5：`ed737aadb84f9dbc46616735d8df1f41`
 
 ## 目录结构
 
