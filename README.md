@@ -9,6 +9,12 @@
 
 > 安装器超过 GitHub 单文件 100MB 限制，以 Release 附件形式发布，不在仓库树内。
 
+## 当前状态
+
+- pyrt md5：`5eedc332c0153c22807301519d9f61e5`
+- app.asar md5：`3dd9e415df89485db1fa82ce000ae3a6`
+- 安装器 md5：`4e47c9cb02407dd7a053fb95490a7851`
+
 ## 目录结构
 
 | 路径 | 内容 |
@@ -21,14 +27,18 @@
 | `项目总结.md` / `更新规范.md` | 版本总账与每次更新必须执行的规范 |
 | `VERSION` | 当前版本号 |
 
+## 阅读顺序
+
+1. [项目总结.md](./项目总结.md) —— 唯一总账（系统架构、提交规则与铁律、踩坑清单、1.1.126–1.1.352 版本全表、运行事件、数据快照）
+2. [更新规范.md](./更新规范.md) —— 贡献与发布规则：**任何改动完成后，必须更新 `项目总结.md` 并提交到本仓库，才算完成**
+
 ## 关键文档
 
-- [项目总结.md](项目总结.md) — 版本时间线、工具链、踩坑、快照
-- [更新规范.md](更新规范.md) — 每次改代码后必须同步的事项
 - [docs/交接总结-20261223.md](docs/交接总结-20261223.md) — 详细改动与验证记录
 - [docs/项目规则与踩坑.md](docs/项目规则与踩坑.md) — 提交业绩规则与铁律
 
-## 发布站 / 热更
+## 热更配置（脱敏）
 
-- 发布站：`https://neijuan-center-release.app.workbuddy.host/?sharecode=3VEEOX5RPT`
-- 分机装一次安装器后，重启自动拉取 `zhima-hotpatch.json` + bundle/pyrt zip 热更
+公开仓库不保存热更站点域名与分享码。`src/asar/build/lib/hotpatch.js` 中的 `REMOTE_BASE` / `REMOTE_SHARECODE` 以及文档中的发布站地址均以 `<RELEASE_HOST>` / `<SHARECODE>` 占位；实际部署时从本机私有配置填入。
+
+> 仓库内不存放：登录 token、api_token.json、claim_automation.sqlite、账号密码、热更分享码、可执行安装包（仅记录 md5 与版本说明，安装包见 Releases）。

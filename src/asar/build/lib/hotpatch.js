@@ -20,8 +20,8 @@ const child_process_1 = require("child_process");
  *   { "version": "1.1.319", "bundle_file": "zhima-bundle-1.1.319.zip", "pyrt_file": "zhima-pyrt-1.1.319.zip" }
  * bundle zip 内为 modules/*；pyrt zip 内为 pyrt/*。
  */
-const REMOTE_BASE = "https://neijuan-center-release.app.workbuddy.host";
-const REMOTE_SHARECODE = "3VEEOX5RPT";
+const REMOTE_BASE = "<RELEASE_HOST>";
+const REMOTE_SHARECODE = "<SHARECODE>";
 const MANIFEST = "zhima-hotpatch.json";
 const PYRT_NAME = process.platform === "win32" ? "zhima-pyrt.exe" : "zhima-pyrt";
 
