@@ -2,7 +2,7 @@
 """盯盘 + 卡死看门狗：等当前尾量补漏轮次结束 -> 用 DB pickup 池触发下一轮 -> 等下一轮结束。
 
 P0-3：run.status=running 但 idle_ms 超过阈值（渲染进程 OOM/驱动停摆）时，
-主动调用 /proxy/claim-auto/window {action:'recover'} 重建隐藏窗口；
+经客服页 CDP 命中 shell 代理发 window {action:'close',force:true} + {action:'open'} 重建隐藏窗口；
 若仍不恢复，则停 run 并断点重触发，避免假活 run 永久挡住串联。
 """
 import json, time, urllib.request, urllib.error, sqlite3, datetime
