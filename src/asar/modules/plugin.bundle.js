@@ -83,8 +83,8 @@
     if(!b)return;
     b.onclick=function(e){
       e.stopPropagation();
-      var mode=which==='auto'?'register':'leak';
-      var nm=which==='auto'?'业绩自动化':(which==='custom'?'自定义订单':'捡漏');
+      var mode=which==='auto'?'register':(which==='pickup'?'recheck':'leak');
+      var nm=which==='auto'?'业绩自动化':(which==='pickup'?'尾量补漏':(which==='custom'?'自定义订单':'捡漏'));
       if(window.__AR_TS_RUNMODE__!==mode || (mode==='leak' && ((which==='custom')!==(window.__AR_TS_SOURCE__==='custom')))){
         if(window.AR_toast)window.AR_toast('当前'+nm+'未在工作','info');
         return;
