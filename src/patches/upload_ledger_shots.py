@@ -4,10 +4,11 @@
 用法: python upload_ledger_shots.py [--limit N]
 """
 import sys, os, json, sqlite3, base64, urllib.request, urllib.error, time
+from patch_io import env_path
 
-LEDGER = r'C:/Users/Administrator/AppData/Roaming/own-workbench/data/workbench.sqlite3'
-SHOT_DIR = r'C:/Users/Administrator/AppData/Roaming/own-workbench/data/claim_screenshots'
-INTERNAL_DB = r'C:/Users/Administrator/AppData/Local/芝麻助手/claim_automation.sqlite'
+LEDGER = env_path('LEDGER', r'C:/Users/Administrator/AppData/Roaming/own-workbench/data/workbench.sqlite3')
+SHOT_DIR = env_path('SHOT_DIR', r'C:/Users/Administrator/AppData/Roaming/own-workbench/data/claim_screenshots')
+INTERNAL_DB = env_path('INTERNAL_DB', r'C:/Users/Administrator/AppData/Local/芝麻助手/claim_automation.sqlite')
 EP = 'https://performance-case-library.app.workbuddy.host'
 PK = 'wbpk_wmgtIgB5meuQf8iGvpvHcE_2YzjsRSWMs7QYTnW7JbpKF036qsW2yyP'
 HDR = {'x-wb-webapp-access-key': PK, 'Content-Type': 'application/json', 'Prefer': 'return=minimal'}

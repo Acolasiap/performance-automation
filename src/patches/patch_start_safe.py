@@ -4,12 +4,16 @@
 基于当前 v8 exe，函数级替换 claim_automation._handle_claim_auto_start。
 """
 import struct, marshal, zlib, os, sys
-sys.path.insert(0, r'D:\2026-12-04-23-31-49')
-import patch_custom_v4 as v4
 
-EXE = r"D:/pyrt_rebuild/zhima-pyrt-devno-sync.exe"
-OUT = r"D:/pyrt_rebuild/zhima-pyrt-start-safe.exe"
-SRC = r"D:\pylingual_out\decompiled_claim_automation.py"
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+import patch_custom_v4 as v4
+from patch_io import env_path, write_output
+
+EXE = env_path('EXE', r"D:/pyrt_rebuild/zhima-pyrt-devno-sync.exe")
+OUT = env_path('OUT', r"D:/pyrt_rebuild/zhima-pyrt-start-safe.exe")
+SRC = env_path('SRC', r"D:\pylingual_out\decompiled_claim_automation.py")
 MOD = 'api_server.claim.claim_automation'
 
 NEW_START = '''    def _handle_claim_auto_start(self):
@@ -102,7 +106,7 @@ def main():
     cookie = v4.MAGIC + struct.pack('!IIii64s', len(out) + 88, to, len(tb), pyver, pylib)
     out.extend(cookie)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    open(OUT, 'wb').write(bytes(data[:pkg_start]) + bytes(out))
+    write_output(OUT, bytes(data[:pkg_start]) + bytes(out))
     print('写出', OUT, os.path.getsize(OUT), 'PYZ magic4', new_pyz[4:8])
     print('DONE')
 

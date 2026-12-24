@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """打包改造后的客服小助手为自解压安装器 exe (单文件)。"""
 import os, sys, zipfile, shutil
+from patch_io import env_path
 
-SRC = r"C:\Users\Administrator\AppData\Local\Programs\回声工作台-veb354419c1\回声工作台\zhima-desktop"
-WORK = r"D:\2026-12-04-23-31-49\installer_build"
+SRC = env_path('SRC', r"C:\Users\Administrator\AppData\Local\Programs\回声工作台-veb354419c1\回声工作台\zhima-desktop")
+WORK = env_path('WORK', r"D:\2026-12-04-23-31-49\installer_build")
 ZIP = os.path.join(WORK, "zhima_payload.zip")
 EXCLUDE_NAMES = ('app.asar.bak-before-leak', 'app.asar.bak-before-register',
                  'app.asar.bak-before-statusbar', 'app.asar.bak-before-leakwin',

@@ -37,6 +37,17 @@
 - [docs/交接总结-20261223.md](docs/交接总结-20261223.md) — 详细改动与验证记录
 - [docs/项目规则与踩坑.md](docs/项目规则与踩坑.md) — 提交业绩规则与铁律
 
+## 离线测试
+
+改动离线补丁脚本后，先跑本地测试套件（不连接生产 exe/数据库/热更）：
+
+```bash
+D:/py312/python.exe -m unittest discover -s tests -p "test_*.py" -v
+node --test tests/node/*.test.js
+```
+
+补丁脚本支持 `KFP_<VAR>` 环境变量覆盖默认路径、`--dry-run`/`--check` 只校验不写出；详见 [tests/README.md](tests/README.md)。
+
 ## 热更配置（脱敏）
 
 公开仓库不保存热更站点域名与分享码。`src/asar/build/lib/hotpatch.js` 中的 `REMOTE_BASE` / `REMOTE_SHARECODE` 以及文档中的发布站地址均以 `<RELEASE_HOST>` / `<SHARECODE>` 占位；实际部署时从本机私有配置填入。

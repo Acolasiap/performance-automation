@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """修正：删除 response_second 排序下无效的时间早停，滚到列表真正到底并写完整快照。"""
 import os, shutil, subprocess, hashlib
+from patch_io import env_path
 
-WORK = r'D:/asar_check_work'
+WORK = env_path('WORK', r'D:/asar_check_work')
 P = os.path.join(WORK, 'modules', 'automation.bundle.js')
-BACKUP = r'D:/asar_custom_work/modules/automation.bundle.js.bak-before-fullfix'
-OUT_ASAR = r'D:/wb_asar_fullfix.asar'
-
+BACKUP = env_path('BACKUP', r'D:/asar_custom_work/modules/automation.bundle.js.bak-before-fullfix')
+OUT_ASAR = env_path('OUT_ASAR', r'D:/wb_asar_fullfix.asar')
 REPS = [
     ('const _nw=new Date(),_m0=new Date(_nw.getFullYear(),_nw.getMonth(),1).getTime();',
      'const _nw=new Date();'),

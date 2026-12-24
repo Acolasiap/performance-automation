@@ -6,12 +6,16 @@
 解决「判定后才下新单」被 invalid 终态永久盖住的问题（如 9704041721）。
 """
 import os, sys, struct, marshal, zlib, hashlib, textwrap, json
-sys.path.insert(0, r'D:/2026-12-04-23-31-49')
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
 import patch_custom_v5 as v5
 import patch_deterministic_guide as v12
+from patch_io import env_path, write_output
 
-SRC = r'C:/Users/Administrator/AppData/Roaming/zhima-desktop/zhima-hotpatch/pyrt/zhima-pyrt.exe'
-OUT = r'D:/pyrt_rebuild/zhima-pyrt-v16.exe'
+SRC = env_path('SRC', r'C:/Users/Administrator/AppData/Roaming/zhima-desktop/zhima-hotpatch/pyrt/zhima-pyrt.exe')
+OUT = env_path('OUT', r'D:/pyrt_rebuild/zhima-pyrt-v16.exe')
 MOD = 'api_server.claim.claim_store'
 
 NEW_SKIP = """    def skip_openids(self) -> list[str]:
@@ -105,7 +109,7 @@ def main():
     out.extend(tb)
     cookie = v5.MAGIC + struct.pack('!IIii64s', len(out) + 88, to, len(tb), pyver, pylib)
     out.extend(cookie)
-    open(OUT, 'wb').write(bytes(data[:ps]) + bytes(out))
+    write_output(OUT, bytes(data[:ps]) + bytes(out))
     print('写出', OUT, os.path.getsize(OUT), 'md5', hashlib.md5(open(OUT, 'rb').read()).hexdigest().upper(),
           'magic4', new_pyz[4:8].hex())
 

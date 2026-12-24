@@ -6,13 +6,16 @@
 """
 import os, sys, struct, marshal, zlib, types, textwrap, hashlib
 
-sys.path.insert(0, r'D:/2026-12-04-23-31-49')
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
 import patch_custom_v5 as v5
 import patch_deterministic_guide as v12
+from patch_io import env_path, write_output
 
-EXE = r'C:/Users/Administrator/AppData/Local/Programs/回声工作台-veb354419c1/回声工作台/zhima-desktop/resources/pyrt/zhima-pyrt.exe'
-OUT = r'D:/pyrt_rebuild/zhima-pyrt-v13.exe'
-V12_SRC = r'D:/pylingual_out/decomp_v12/decompiled_v12_verdict.py'
+EXE = env_path('EXE', r'C:/Users/Administrator/AppData/Local/Programs/回声工作台-veb354419c1/回声工作台/zhima-desktop/resources/pyrt/zhima-pyrt.exe')
+OUT = env_path('OUT', r'D:/pyrt_rebuild/zhima-pyrt-v13.exe')
+V12_SRC = env_path('V12_SRC', r'D:/pylingual_out/decomp_v12/decompiled_v12_verdict.py')
 MOD_VERDICT = 'api_server.claim.runner.verdict'
 MOD_VERIFY = 'api_server.claim.claim_verify'
 
@@ -103,7 +106,7 @@ def main():
     cookie = v5.MAGIC + struct.pack('!IIii64s', len(out) + 88, to, len(tb), pyver, pylib)
     out.extend(cookie)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    open(OUT, 'wb').write(bytes(data[:pkg_start]) + bytes(out))
+    write_output(OUT, bytes(data[:pkg_start]) + bytes(out))
     print('写出', OUT, os.path.getsize(OUT), 'md5', hashlib.md5(open(OUT, 'rb').read()).hexdigest().upper(),
           'PYZ magic4', new_pyz[4:8].hex())
 

@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """沿用回声工作台 updater.ts 架构，接入客服小助手热更加载点。"""
 import os, subprocess
+from patch_io import env_path
 
-WORK = r'D:/asar_check_work'
+WORK = env_path('WORK', r'D:/asar_check_work')
 LIB = os.path.join(WORK, 'build', 'lib')
 
 def patch(fn, reps):

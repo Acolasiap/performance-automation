@@ -5,12 +5,12 @@
 3) 缓存只存全量列表（>=200 条），TTL 5min→60s，命中时仍合并实时首页
 """
 import os, shutil, subprocess, hashlib
+from patch_io import env_path
 
-WORK = r'D:/asar_check_work'
+WORK = env_path('WORK', r'D:/asar_check_work')
 P = os.path.join(WORK, 'modules', 'automation.bundle.js')
-BACKUP = r'D:/asar_custom_work/modules/automation.bundle.js.bak-before-full'
-OUT_ASAR = r'D:/wb_asar_full.asar'
-
+BACKUP = env_path('BACKUP', r'D:/asar_custom_work/modules/automation.bundle.js.bak-before-full')
+OUT_ASAR = env_path('OUT_ASAR', r'D:/wb_asar_full.asar')
 REPS = [
     ('window.__arStarCache&&Date.now()-window.__arStarCache.at<3e5&&r.state.receive?.lable===u',
      'window.__arStarCache&&Date.now()-window.__arStarCache.at<6e4&&(window.__arStarCache.items||[]).length>=200&&r.state.receive?.lable===u'),

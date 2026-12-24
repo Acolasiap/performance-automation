@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """任务状态栏改为 Tab 切换：业绩自动化 / 捡漏 / 自定义订单。"""
 import os
+from patch_io import env_path
 
-P = r"D:\asar_current\modules\plugin.bundle.js"
+P = env_path('P', r"D:\asar_current\modules\plugin.bundle.js")
 d = open(P, encoding="utf-8").read()
 
 start = d.find(";setInterval(function(){", d.find("ar-claim-custom"))

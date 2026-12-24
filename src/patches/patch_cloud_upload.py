@@ -6,12 +6,13 @@
 2. submit._finish_submit 函数级替换：成功状态(registered/double)时触发上传
 """
 import struct, marshal, zlib, os, types, textwrap, re
+from patch_io import env_path, write_output
+from tests.pyrt_patch_core import parse_exe, find_code, replace_code, extract_func
 
-SRC_EXE = r"D:/pyrt_rebuild/zhima-pyrt-status-safe.exe"
-OUT = r"D:/pyrt_rebuild/zhima-pyrt-cloud-upload.exe"
+SRC_EXE = env_path('SRC_EXE', r"D:/pyrt_rebuild/zhima-pyrt-status-safe.exe")
+OUT = env_path('OUT', r"D:/pyrt_rebuild/zhima-pyrt-cloud-upload.exe")
 MAGIC = b"MEI\014\013\012\013\016"
-SRC_DIR = r"D:\pylingual_out"
-
+SRC_DIR = env_path('SRC_DIR', r"D:\pylingual_out")
 UPLOAD_FUNC = '''
 
 def upload_screenshot_async(store, order_no, device_no, log=None):
@@ -53,45 +54,6 @@ SUCCESS_CHECK = '''        if review_state in (constants.REVIEW_REGISTERED, cons
 '''
 
 
-def extract_func(src, name):
-    lines = src.splitlines(keepends=True)
-    start = None
-    for i, l in enumerate(lines):
-        if l.strip().startswith('def ' + name + '('):
-            start = i; break
-    if start is None: raise SystemExit('找不到 ' + name)
-    indent = len(lines[start]) - len(lines[start].lstrip())
-    out = [lines[start]]
-    for j in range(start+1, len(lines)):
-        l = lines[j]
-        if not l.strip(): out.append(l); continue
-        cur = len(l) - len(l.lstrip())
-        if cur <= indent and (l.strip().startswith('def ') or l.strip().startswith('@')): break
-        out.append(l)
-    return ''.join(out)
-
-
-def find_code(co, name):
-    s = [co]
-    while s:
-        cur = s.pop()
-        for k in cur.co_consts:
-            if isinstance(k, types.CodeType):
-                if k.co_name == name: return k
-                s.append(k)
-    return None
-
-
-def replace_code(co, old_name, new_code):
-    nc = []
-    for k in co.co_consts:
-        if isinstance(k, types.CodeType):
-            nc.append(new_code if k.co_name == old_name else replace_code(k, old_name, new_code))
-        else:
-            nc.append(k)
-    return co.replace(co_consts=tuple(nc))
-
-
 def compile_func(src, name):
     class _Any:
         def __getattr__(self, k): return 0
@@ -102,22 +64,6 @@ def compile_func(src, name):
     wrapped = 'from __future__ import annotations\n' + textwrap.dedent(src)
     exec(compile(wrapped, '<patch>', 'exec'), ns)
     return ns[name].__code__
-
-
-def parse_exe(data):
-    cp = data.rfind(MAGIC)
-    magic, pkg_len, toc_off, toc_len, pyver, pylib = struct.unpack('!8sIIii64s', data[cp:cp+88])
-    pkg_start = cp + 88 - pkg_len
-    pos, end = pkg_start + toc_off, pkg_start + toc_off + toc_len
-    entries = []
-    while pos < end:
-        elen = struct.unpack('!i', data[pos:pos+4])[0]
-        nlen = struct.calcsize('!iIIIBc')
-        epos, clen, ulen, cflag, typ = struct.unpack('!IIIBc', data[pos+4:pos+4+nlen-4])
-        name = data[pos+4+nlen-4:pos+elen].split(b'\0')[0].decode('utf-8', 'replace')
-        entries.append({'name': name, 'off': epos, 'clen': clen, 'ulen': ulen, 'cflag': cflag, 'type': typ})
-        pos += elen
-    return cp, pkg_start, pkg_len, toc_off, toc_len, pyver, pylib, entries
 
 
 def main():
@@ -188,7 +134,7 @@ def main():
     to = len(out); out.extend(tb)
     cookie = MAGIC + struct.pack('!IIii64s', len(out)+88, to, len(tb), pyver, pylib)
     out.extend(cookie)
-    open(OUT, 'wb').write(bytes(data[:pkg_start])+bytes(out))
+    write_output(OUT, bytes(data[:pkg_start])+bytes(out))
     print('写出', OUT, os.path.getsize(OUT))
 
     # 验证

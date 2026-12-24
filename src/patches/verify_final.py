@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """最终版全面核实：从最终 exe 提取所有改动模块，检查关键函数完整性。"""
 import struct, marshal, zlib, os, types, json
+from patch_io import env_path
 
-EXE = r"C:/Users/Administrator/AppData/Local/Programs/回声工作台-veb354419c1/回声工作台/zhima-desktop/resources/pyrt/zhima-pyrt.exe"
-ASAR = r"C:/Users/Administrator/AppData/Local/Programs/回声工作台-veb354419c1/回声工作台/zhima-desktop/resources/app.asar"
+EXE = env_path('EXE', r"C:/Users/Administrator/AppData/Local/Programs/回声工作台-veb354419c1/回声工作台/zhima-desktop/resources/pyrt/zhima-pyrt.exe")
+ASAR = env_path('ASAR', r"C:/Users/Administrator/AppData/Local/Programs/回声工作台-veb354419c1/回声工作台/zhima-desktop/resources/app.asar")
 MAGIC = b"MEI\014\013\012\013\016"
 
 def parse_exe(data):

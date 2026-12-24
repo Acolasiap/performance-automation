@@ -5,12 +5,12 @@
 - 不再用 CAP=400 截断，按「本月 + skip_ids」过滤后一次返回全部活跃星标
 """
 import os, shutil, subprocess, hashlib
+from patch_io import env_path
 
-WORK = r'D:/asar_check_work'
+WORK = env_path('WORK', r'D:/asar_check_work')
 P = os.path.join(WORK, 'modules', 'automation.bundle.js')
-BACKUP = r'D:/asar_custom_work/modules/automation.bundle.js.bak-before-snapshot'
-OUT_ASAR = r'D:/wb_asar_snapshot.asar'
-
+BACKUP = env_path('BACKUP', r'D:/asar_custom_work/modules/automation.bundle.js.bak-before-snapshot')
+OUT_ASAR = env_path('OUT_ASAR', r'D:/wb_asar_snapshot.asar')
 OLD_CACHE = ('if(window.__arStarCache&&Date.now()-window.__arStarCache.at<6e4&&(window.__arStarCache.items||[]).length>=200&&r.state.receive?.lable===u){'
              'const cc=window.__arStarCache.items||[],live=w(r),n=new Set(t),o=new Set,i=[];'
              'for(const x of live.concat(cc)){const k=A(x);if(!k||"::"===k||o.has(k))continue;o.add(k);'

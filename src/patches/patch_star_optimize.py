@@ -5,12 +5,12 @@
 3) 星标列表内存缓存（5 分钟 TTL，只缓存列表不缓存判定）
 """
 import os, shutil, subprocess, hashlib
+from patch_io import env_path
 
-WORK = r'D:/asar_check_work'
+WORK = env_path('WORK', r'D:/asar_check_work')
 P = os.path.join(WORK, 'modules', 'automation.bundle.js')
-BACKUP = r'D:/asar_custom_work/modules/automation.bundle.js.bak-before-optimize'
-OUT_ASAR = r'D:/wb_asar_optimize.asar'
-
+BACKUP = env_path('BACKUP', r'D:/asar_custom_work/modules/automation.bundle.js.bak-before-optimize')
+OUT_ASAR = env_path('OUT_ASAR', r'D:/wb_asar_optimize.asar')
 OLD_T = 'async function T(e){const t=document.querySelector(".receive-list-box .__panel");if(!t)return!1;const r=w(e).length;return t.scrollTop=t.scrollHeight,l(()=>w(e).length>r,6e3,250)}'
 NEW_T = ('async function T(e){const t=document.querySelector(".receive-list-box .__panel");if(!t)return!1;const r=w(e).length;'
          't.scrollTop=t.scrollHeight;if(!await l(()=>w(e).length>r,1500,200)){'

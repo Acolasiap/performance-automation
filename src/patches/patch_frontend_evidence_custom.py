@@ -1,6 +1,7 @@
-# -*- coding: utf-8 -*-
+
+from patch_io import env_path# -*- coding: utf-8 -*-
 """前端证据图：自定义收款（订单号 zb 开头）跳过展开订单卡，只截聊天+客户资料。"""
-P = r"D:\asar_custom_work\modules\automation.bundle.js"
+P = env_path('P', r"D:\asar_custom_work\modules\automation.bundle.js")
 d = open(P, encoding="utf-8").read()
 
 old = "const o=await re(e,t);return{ok:o.ok,stage:o.stage,error:o.error,panel_device:o.panel_device,anchor_found:!0,anchor_visible:!0,card_expanded:o.card_expanded}"

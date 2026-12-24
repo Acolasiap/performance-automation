@@ -9,13 +9,16 @@ v20 每轮按 last_chat_ms 降序取本月冷却态(renewing/waiting/invalid)前
 每轮最多 8 台 ≈ 23 秒，不积压、不动 done/hit、不动非本月客户。
 """
 import os, sys, struct, marshal, zlib, hashlib, textwrap
-sys.path.insert(0, r'D:/2026-12-04-23-31-49')
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
 import patch_custom_v5 as v5
 import patch_deterministic_guide as v12
 import patch_v18_order_reconcile as v18
+from patch_io import env_path, write_output
 
-SRC = r'C:/Users/Administrator/AppData/Roaming/zhima-desktop/zhima-hotpatch/pyrt/zhima-pyrt.exe'
-OUT = r'D:/pyrt_rebuild/zhima-pyrt-v20.exe'
+SRC = env_path('SRC', r'C:/Users/Administrator/AppData/Roaming/zhima-desktop/zhima-hotpatch/pyrt/zhima-pyrt.exe')
+OUT = env_path('OUT', r'D:/pyrt_rebuild/zhima-pyrt-v20.exe')
 MOD = 'api_server.claim.runner.verdict'
 
 LIVE_BLOCK = """        # === 实时查本月冷却客户（v20）：不依赖设备缓存，发现新单立即回炉 ===
@@ -155,7 +158,7 @@ def main():
     out.extend(tb)
     cookie = v5.MAGIC + struct.pack('!IIii64s', len(out) + 88, to, len(tb), pyver, pylib)
     out.extend(cookie)
-    open(OUT, 'wb').write(bytes(data[:ps]) + bytes(out))
+    write_output(OUT, bytes(data[:ps]) + bytes(out))
     print('写出', OUT, os.path.getsize(OUT), 'md5', hashlib.md5(open(OUT, 'rb').read()).hexdigest().upper(),
           'magic4', new_pyz[4:8].hex())
 

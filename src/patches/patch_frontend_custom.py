@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """前端注入：新增「自定义订单」按钮，调用 /proxy/claim-auto/leak 带 source=custom。"""
 import os
+from patch_io import env_path
 
-P = r"D:\asar_custom_work\modules\plugin.bundle.js"
+P = env_path('P', r"D:\asar_custom_work\modules\plugin.bundle.js")
 d = open(P, encoding="utf-8").read()
 
 # 1) 函数支持 source 参数

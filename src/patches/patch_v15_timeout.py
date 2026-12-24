@@ -1,11 +1,15 @@
 # -*- coding: utf-8 -*-
 """v15b：STEP_TIMEOUT_SECONDS 120 -> 600，避免全量星标滚动超过 2 分钟被判「页面动作超时未回报」。"""
 import os, sys, struct, marshal, zlib, hashlib
-sys.path.insert(0, r'D:/2026-12-04-23-31-49')
-import patch_custom_v5 as v5
 
-SRC = r'C:/Users/Administrator/AppData/Roaming/zhima-desktop/zhima-hotpatch/pyrt/zhima-pyrt.exe'
-OUT = r'D:/pyrt_rebuild/zhima-pyrt-v15b.exe'
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+import patch_custom_v5 as v5
+from patch_io import env_path, write_output
+
+SRC = env_path('SRC', r'C:/Users/Administrator/AppData/Roaming/zhima-desktop/zhima-hotpatch/pyrt/zhima-pyrt.exe')
+OUT = env_path('OUT', r'D:/pyrt_rebuild/zhima-pyrt-v15b.exe')
 MOD = 'api_server.claim.runner.constants'
 
 def main():
@@ -58,7 +62,7 @@ def main():
     out.extend(tb)
     cookie = v5.MAGIC + struct.pack('!IIii64s', len(out) + 88, to, len(tb), pyver, pylib)
     out.extend(cookie)
-    open(OUT, 'wb').write(bytes(data[:ps]) + bytes(out))
+    write_output(OUT, bytes(data[:ps]) + bytes(out))
     d2 = open(OUT, 'rb').read()
     cp2, ps2, _, _, _, _, _, en2 = v5.parse_exe(d2)
     pe2 = next(e for e in en2 if e['name'] == 'PYZ.pyz')

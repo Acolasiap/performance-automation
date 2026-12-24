@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """修复 5 分钟缓存挡住新出现在星标首页的客户：缓存命中时合并实时首页 w(r)。"""
 import os, shutil, subprocess, hashlib
+from patch_io import env_path
 
-WORK = r'D:/asar_check_work'
+WORK = env_path('WORK', r'D:/asar_check_work')
 P = os.path.join(WORK, 'modules', 'automation.bundle.js')
-BACKUP = r'D:/asar_custom_work/modules/automation.bundle.js.bak-before-cachelive'
-OUT_ASAR = r'D:/wb_asar_cachelive.asar'
-
+BACKUP = env_path('BACKUP', r'D:/asar_custom_work/modules/automation.bundle.js.bak-before-cachelive')
+OUT_ASAR = env_path('OUT_ASAR', r'D:/wb_asar_cachelive.asar')
 OLD = ('if(window.__arStarCache&&Date.now()-window.__arStarCache.at<3e5&&r.state.receive?.lable===u){'
        'const cc=window.__arStarCache.items||[],n=new Set(t),o=new Set,i=[];'
        'for(const x of cc){const k=A(x);if(!k||"::"===k||o.has(k))continue;o.add(k);'

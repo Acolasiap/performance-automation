@@ -6,8 +6,9 @@
 - 删除 __arStarCache 命中分支与写入（避免旧列表漏新增客户）
 """
 import os, sys
+from patch_io import env_path
 
-BUNDLE = r'D:/asar_check_work/modules/automation.bundle.js'
+BUNDLE = env_path('BUNDLE', r'D:/asar_check_work/modules/automation.bundle.js')
 START = 'async function q('
 END = 'var R=["completed","stopped","failed"];'
 

@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """修复 pyrt 热更：zhima-pyrt.exe 为 onedir 模式，需补齐 _internal 依赖并覆盖 exe（不删目录）。"""
 import subprocess
+from patch_io import env_path
 
-P = r'D:/asar_check_work/build/lib/hotpatch.js'
+P = env_path('P', r'D:/asar_check_work/build/lib/hotpatch.js')
 d = open(P, encoding='utf-8').read()
 
 NEW_FN = '''async function applyPyrtZip(zip, version, log) {

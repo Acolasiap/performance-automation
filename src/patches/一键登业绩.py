@@ -19,8 +19,9 @@ import json
 import time
 import urllib.request
 import urllib.error
+from patch_io import env_path
 
-TOKEN_FILE = r"C:\Users\Administrator\AppData\Local\芝麻助手\api_token.json"
+TOKEN_FILE = env_path('TOKEN_FILE', r"C:\Users\Administrator\AppData\Local\芝麻助手\api_token.json")
 STAFF = "810081292"  # 黄天胜
 KEFU = "127.0.0.1:9900"   # 客服小助手内置引擎
 CORE = "127.0.0.1:18700"  # 业绩程序 core（提供命令端点）

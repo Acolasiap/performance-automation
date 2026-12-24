@@ -3,8 +3,9 @@
 import sqlite3, json, time, datetime, urllib.request, os
 
 import sys
-DB = r'C:\Users\Administrator\AppData\Local\芝麻助手\claim_automation.sqlite'
-TOKEN_FILE = r'C:\Users\Administrator\AppData\Local\芝麻助手\api_token.json'
+from patch_io import env_path
+DB = env_path('DB', r'C:\Users\Administrator\AppData\Local\芝麻助手\claim_automation.sqlite')
+TOKEN_FILE = env_path('TOKEN_FILE', r'C:\Users\Administrator\AppData\Local\芝麻助手\api_token.json')
 TARGET = int(sys.argv[1]) if len(sys.argv) > 1 else 50
 LOG = r'D:\2026-12-04-23-31-49\monitor_%d_rounds.log' % TARGET
 KEYS = ('collected', 'skipped', 'waiting', 'invalid', 'hit', 'renewing',

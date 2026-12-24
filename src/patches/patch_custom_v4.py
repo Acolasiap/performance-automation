@@ -16,10 +16,12 @@
 6. evidence._on_prepare_evidence: custom 不要求 card（函数级替换）
 """
 import struct, marshal, zlib, os, types, dis
+from patch_io import env_path
+from tests.pyrt_patch_core import parse_exe, find_code, replace_code, extract_func
 
-SRC_DIR = r"D:\pylingual_out"
-EXE = r"D:/pyrt_rebuild/zhima-pyrt-custom-v3.exe"
-OUT = r"D:/pyrt_rebuild/zhima-pyrt-custom-v4.exe"
+SRC_DIR = env_path('SRC_DIR', r"D:\pylingual_out")
+EXE = env_path('EXE', r"D:/pyrt_rebuild/zhima-pyrt-custom-v3.exe")
+OUT = env_path('OUT', r"D:/pyrt_rebuild/zhima-pyrt-custom-v4.exe")
 MAGIC = b"MEI\014\013\012\013\016"
 
 # ---------- 新模块 custom_bridge ----------
@@ -30,6 +32,7 @@ import urllib.parse
 from typing import Any, Callable
 from . import claim_screen, claim_verify
 from .. import erp
+from patch_io import env_path, write_output
 
 def _log_silent(_message):
     return
@@ -162,56 +165,6 @@ NEW_BASE_INIT = '''    def __init__(self, store: claim_store.ClaimAutomationStor
 '''
 
 # 从反编译源码提取函数源码的辅助
-def extract_func(src, name):
-    lines = src.splitlines(keepends=True)
-    start = None
-    for i, l in enumerate(lines):
-        if l.strip().startswith('def ' + name + '('):
-            start = i
-            break
-    if start is None:
-        raise SystemExit('找不到函数 ' + name)
-    # 从 def 起，直到下一个同缩进或更低的 def/class
-    indent = len(lines[start]) - len(lines[start].lstrip())
-    out = [lines[start]]
-    for j in range(start+1, len(lines)):
-        l = lines[j]
-        if not l.strip():
-            out.append(l); continue
-        cur = len(l) - len(l.lstrip())
-        if cur <= indent and (l.strip().startswith('def ') or l.strip().startswith('class ') or l.strip().startswith('@')):
-            break
-        out.append(l)
-    return ''.join(out)
-
-
-def find_code(co, name):
-    """递归找函数 code object。"""
-    stack = [co]
-    while stack:
-        cur = stack.pop()
-        for k in cur.co_consts:
-            if isinstance(k, types.CodeType):
-                if k.co_name == name:
-                    return k
-                stack.append(k)
-    return None
-
-
-def replace_code(co, old_name, new_code):
-    """递归替换函数 code object。"""
-    new_consts = []
-    for k in co.co_consts:
-        if isinstance(k, types.CodeType):
-            if k.co_name == old_name:
-                new_consts.append(new_code)
-            else:
-                new_consts.append(replace_code(k, old_name, new_code))
-        else:
-            new_consts.append(k)
-    return co.replace(co_consts=tuple(new_consts))
-
-
 def compile_func(src, name, ns=None):
     import textwrap
     from types import SimpleNamespace
@@ -227,22 +180,6 @@ def compile_func(src, name, ns=None):
     wrapped = 'from __future__ import annotations\n' + textwrap.dedent(src)
     exec(compile(wrapped, '<patch>', 'exec'), ns)
     return ns[name].__code__
-
-
-def parse_exe(data):
-    cp = data.rfind(MAGIC)
-    magic, pkg_len, toc_off, toc_len, pyver, pylib = struct.unpack('!8sIIii64s', data[cp:cp+88])
-    pkg_start = cp + 88 - pkg_len
-    pos, end = pkg_start + toc_off, pkg_start + toc_off + toc_len
-    entries = []
-    while pos < end:
-        elen = struct.unpack('!i', data[pos:pos+4])[0]
-        nlen = struct.calcsize('!iIIIBc')
-        epos, clen, ulen, cflag, typ = struct.unpack('!IIIBc', data[pos+4:pos+4+nlen-4])
-        name = data[pos+4+nlen-4:pos+elen].split(b'\0')[0].decode('utf-8', 'replace')
-        entries.append({'name': name, 'off': epos, 'clen': clen, 'ulen': ulen, 'cflag': cflag, 'type': typ})
-        pos += elen
-    return cp, pkg_start, pkg_len, toc_off, toc_len, pyver, pylib, entries
 
 
 def main():
@@ -420,7 +357,7 @@ def main():
     cookie = MAGIC + struct.pack('!IIii64s', len(out)+88, to, len(tb), pyver, pylib)
     out.extend(cookie)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    open(OUT,'wb').write(bytes(data[:pkg_start])+bytes(out))
+    write_output(OUT, bytes(data[:pkg_start])+bytes(out))
     print("写出", OUT, os.path.getsize(OUT))
 
     # 验证

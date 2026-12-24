@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """快照缓存放宽：加载过 >=200 条即写快照，命中时按 30 分钟 TTL 复用并合并实时首页。"""
 import os, shutil, subprocess, hashlib
+from patch_io import env_path
 
-WORK = r'D:/asar_check_work'
+WORK = env_path('WORK', r'D:/asar_check_work')
 P = os.path.join(WORK, 'modules', 'automation.bundle.js')
-BACKUP = r'D:/asar_custom_work/modules/automation.bundle.js.bak-before-snapcache'
-OUT_ASAR = r'D:/wb_asar_snapcache.asar'
-
+BACKUP = env_path('BACKUP', r'D:/asar_custom_work/modules/automation.bundle.js.bak-before-snapcache')
+OUT_ASAR = env_path('OUT_ASAR', r'D:/wb_asar_snapcache.asar')
 REPS = [
     ('if(_snap&&_snap.complete&&Date.now()-_snap.at<18e5){',
      'if(_snap&&(_snap.complete||(_snap.items||[]).length>=200)&&Date.now()-_snap.at<18e5){'),

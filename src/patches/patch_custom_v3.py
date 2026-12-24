@@ -11,10 +11,12 @@
 用 D:/py312/python.exe 运行（必须与 pyrt 的 3.12 一致）。
 """
 import struct, marshal, zlib, os, sys
+from patch_io import env_path, write_output
+from tests.pyrt_patch_core import parse_exe, find_code, replace_code, extract_func
 
-SRC_DIR = r"D:\pylingual_out"
-EXE = r"C:/Users/Administrator/AppData/Local/Programs/回声工作台-veb354419c1/回声工作台/zhima-desktop/resources/pyrt/zhima-pyrt.exe.bak-before-custom"
-OUT = r"D:/pyrt_rebuild/zhima-pyrt-custom-v3.exe"
+SRC_DIR = env_path('SRC_DIR', r"D:\pylingual_out")
+EXE = env_path('EXE', r"C:/Users/Administrator/AppData/Local/Programs/回声工作台-veb354419c1/回声工作台/zhima-desktop/resources/pyrt/zhima-pyrt.exe.bak-before-custom")
+OUT = env_path('OUT', r"D:/pyrt_rebuild/zhima-pyrt-custom-v3.exe")
 MAGIC = b"MEI\014\013\012\013\016"
 
 # ---------- 1. claim_leak 改造 ----------
@@ -123,23 +125,6 @@ def compile_module(name, src):
     return co
 
 
-def parse_exe(data):
-    cp = data.rfind(MAGIC)
-    magic, pkg_len, toc_off, toc_len, pyver, pylib = struct.unpack('!8sIIii64s', data[cp:cp+88])
-    pkg_start = cp + 88 - pkg_len
-    pos = pkg_start + toc_off
-    entries = []
-    end = pkg_start + toc_off + toc_len
-    while pos < end:
-        (elen,) = struct.unpack('!i', data[pos:pos+4])
-        nlen = struct.calcsize('!iIIIBc')
-        epos, clen, ulen, cflag, typ = struct.unpack('!IIIBc', data[pos+4:pos+4+nlen-4])
-        name = data[pos+4+nlen-4:pos+elen].split(b'\0')[0].decode('utf-8', 'replace')
-        entries.append({'name': name, 'off': epos, 'clen': clen, 'ulen': ulen, 'cflag': cflag, 'type': typ})
-        pos += elen
-    return cp, pkg_start, pkg_len, toc_off, toc_len, pyver, pylib, entries
-
-
 def main():
     # 读反编译源码并改
     leak = open(os.path.join(SRC_DIR, "decompiled_claim_leak.py"), encoding="utf-8").read()
@@ -226,7 +211,7 @@ def main():
     cookie = MAGIC + struct.pack('!IIii64s', len(out)+88, to, len(tb), pyver, pylib)
     out.extend(cookie)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    open(OUT, 'wb').write(bytes(data[:pkg_start]) + bytes(out))
+    write_output(OUT, bytes(data[:pkg_start]) + bytes(out))
     print("写出", OUT, os.path.getsize(OUT))
 
     # 验证：重开检查结构 + 关键函数存在

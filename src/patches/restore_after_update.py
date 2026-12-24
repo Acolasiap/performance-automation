@@ -8,9 +8,10 @@
   3. core 业绩程序需打开（提供注入脚本）
 """
 import struct, marshal, zlib, os, sys, types, shutil, subprocess
+from patch_io import env_path, write_output
 
-PY312 = r"D:\py312\python.exe"
-RES = r"C:\Users\Administrator\AppData\Local\Programs\回声工作台-veb354419c1\回声工作台\zhima-desktop\resources"
+PY312 = env_path('PY312', r"D:\py312\python.exe")
+RES = env_path('RES', r"C:\Users\Administrator\AppData\Local\Programs\回声工作台-veb354419c1\回声工作台\zhima-desktop\resources")
 EXE = os.path.join(RES, "pyrt", "zhima-pyrt.exe")
 ASAR = os.path.join(RES, "app.asar")
 MAGIC = b'MEI\014\013\012\013\016'
@@ -203,7 +204,7 @@ def patch_exe():
     if not os.path.exists(bak):
         shutil.copy2(EXE, bak)
         print("  备份:", os.path.basename(bak))
-    open(EXE,'wb').write(data)
+    write_output(EXE, data)
     print("  ✓ exe 权限已 patch")
     patch_claim_verify()
 
@@ -248,7 +249,7 @@ def patch_claim_verify():
     if len(newcomp) > ml:
         print("  ! claim_verify 新数据更长，跳过"); return
     data[pyz_abs+mp:pyz_abs+mp+ml] = newcomp + b'\0'*(ml-len(newcomp))
-    open(EXE,'wb').write(data)
+    write_output(EXE, data)
     print("  ✓ claim_verify 同日例外已 patch (走语义判定)")
 
 
@@ -304,7 +305,7 @@ def client_headers(force=False, *, base_url=None, context_factory=None):
     if len(newcomp) > ml2: die("版本门禁新数据更长，无法原地替换")
     padded = newcomp + b'\0'*(ml2-len(newcomp))
     data[pyz_abs+mp2:pyz_abs+mp2+ml2] = padded
-    open(EXE,'wb').write(data)
+    write_output(EXE, data)
     print("  ✓ 版本门禁已 patch")
 
 

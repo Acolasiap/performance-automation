@@ -3,9 +3,10 @@
 用法: python add_case_from_ledger.py <设备号> [订单号]
 """
 import sys, os, json, sqlite3, base64, urllib.request, urllib.error
+from patch_io import env_path
 
-LEDGER = r'C:/Users/Administrator/AppData/Roaming/own-workbench/data/workbench.sqlite3'
-SHOT_DIR = r'C:/Users/Administrator/AppData/Roaming/own-workbench/data/claim_screenshots'
+LEDGER = env_path('LEDGER', r'C:/Users/Administrator/AppData/Roaming/own-workbench/data/workbench.sqlite3')
+SHOT_DIR = env_path('SHOT_DIR', r'C:/Users/Administrator/AppData/Roaming/own-workbench/data/claim_screenshots')
 EP = 'https://performance-case-library.app.workbuddy.host'
 PK = 'wbpk_wmgtIgB5meuQf8iGvpvHcE_2YzjsRSWMs7QYTnW7JbpKF036qsW2yyP'
 HDR = {'x-wb-webapp-access-key': PK, 'Content-Type': 'application/json'}

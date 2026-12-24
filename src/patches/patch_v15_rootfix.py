@@ -8,13 +8,17 @@
   - skip_openids 把 renewing/waiting 由永久终态改为 6 小时冷却，过期按最旧优先每轮放回 ≤30 个 pending。
 """
 import os, sys, struct, marshal, zlib, hashlib, textwrap, json
-sys.path.insert(0, r'D:/2026-12-04-23-31-49')
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
 import patch_custom_v5 as v5
 import patch_deterministic_guide as v12
+from patch_io import env_path, write_output
 
-SRC_EXE = r'C:/Users/Administrator/AppData/Roaming/zhima-desktop/zhima-hotpatch/pyrt/zhima-pyrt.exe'
-OUT = r'D:/pyrt_rebuild/zhima-pyrt-v15-rootfix.exe'
-SRC = r'D:/pylingual_out/decomp_v15/decompiled_v15_claim_store.py'
+SRC_EXE = env_path('SRC_EXE', r'C:/Users/Administrator/AppData/Roaming/zhima-desktop/zhima-hotpatch/pyrt/zhima-pyrt.exe')
+OUT = env_path('OUT', r'D:/pyrt_rebuild/zhima-pyrt-v15-rootfix.exe')
+SRC = env_path('SRC', r'D:/pylingual_out/decomp_v15/decompiled_v15_claim_store.py')
 MOD = 'api_server.claim.claim_store'
 
 TRIGGERS = """            connection.execute("CREATE TRIGGER IF NOT EXISTS trg_no_neg_cache_ins BEFORE INSERT ON auto_device_queries WHEN json_extract(new.payload,'$.decision') IN ('closed','no_order','error') BEGIN SELECT RAISE(IGNORE); END")
@@ -160,7 +164,7 @@ def main():
     out.extend(tb)
     cookie = v5.MAGIC + struct.pack('!IIii64s', len(out) + 88, to, len(tb), pyver, pylib)
     out.extend(cookie)
-    open(OUT, 'wb').write(bytes(data[:ps]) + bytes(out))
+    write_output(OUT, bytes(data[:ps]) + bytes(out))
     print('写出', OUT, os.path.getsize(OUT), 'md5', hashlib.md5(open(OUT, 'rb').read()).hexdigest().upper(),
           'PYZ magic4', new_pyz[4:8].hex())
 

@@ -8,14 +8,16 @@
 用法：D:/py312/python.exe patch_devno_fix.py
 """
 import struct, marshal, zlib, os, sys, types
-sys.path.insert(0, r'D:\2026-12-04-23-31-49')
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
 import patch_custom_v4 as v4
+from patch_io import env_path, write_output
 
-EXE = r"C:/Users/Administrator/AppData/Local/Programs/回声工作台-veb354419c1/回声工作台/zhima-desktop/resources/pyrt/zhima-pyrt.exe"
-OUT = r"D:/pyrt_rebuild/zhima-pyrt-devno-fix.exe"
+EXE = env_path('EXE', r"C:/Users/Administrator/AppData/Local/Programs/回声工作台-veb354419c1/回声工作台/zhima-desktop/resources/pyrt/zhima-pyrt.exe")
+OUT = env_path('OUT', r"D:/pyrt_rebuild/zhima-pyrt-devno-fix.exe")
 MAGIC = v4.MAGIC
-DECOMPILED = r"D:\pylingual_out\decompiled_collect.py"
-
+DECOMPILED = env_path('DECOMPILED', r"D:\pylingual_out\decompiled_collect.py")
 OLD_LINE = "                        device_nos = [str(item) for item in row.get('device_nos') or [] if item]"
 NEW_BLOCK = """                        import re as _dev_re
                         _raw_devs = row.get('device_nos') or []
@@ -100,7 +102,7 @@ def main():
     cookie = MAGIC + struct.pack('!IIii64s', len(out) + 88, to, len(tb), pyver, pylib)
     out.extend(cookie)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    open(OUT, 'wb').write(bytes(data[:pkg_start]) + bytes(out))
+    write_output(OUT, bytes(data[:pkg_start]) + bytes(out))
     print('写出', OUT, os.path.getsize(OUT))
 
     # 验证

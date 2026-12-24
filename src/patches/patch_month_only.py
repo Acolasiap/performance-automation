@@ -4,12 +4,12 @@
 - 快照只存本月条目，体积大幅缩小
 """
 import os, shutil, subprocess, hashlib
+from patch_io import env_path
 
-WORK = r'D:/asar_check_work'
+WORK = env_path('WORK', r'D:/asar_check_work')
 P = os.path.join(WORK, 'modules', 'automation.bundle.js')
-BACKUP = r'D:/asar_custom_work/modules/automation.bundle.js.bak-before-monthonly'
-OUT_ASAR = r'D:/wb_asar_month.asar'
-
+BACKUP = env_path('BACKUP', r'D:/asar_custom_work/modules/automation.bundle.js.bak-before-monthonly')
+OUT_ASAR = env_path('OUT_ASAR', r'D:/wb_asar_month.asar')
 REPS = [
     ('const n=new Set(t),o=new Set,i=[];let a=0,c=0,pg=0;const _nw=new Date();',
      'const n=new Set(t),o=new Set,i=[];let a=0,c=0,pg=0;const _nw=new Date(),_m0=new Date(_nw.getFullYear(),_nw.getMonth(),1).getTime();'),

@@ -4,12 +4,16 @@
 基于当前 v9 exe，函数级替换 collect._on_goto。
 """
 import struct, marshal, zlib, os, sys
-sys.path.insert(0, r'D:\2026-12-04-23-31-49')
-import patch_custom_v4 as v4
 
-EXE = r"C:/Users/Administrator/AppData/Local/Programs/回声工作台-veb354419c1/回声工作台/zhima-desktop/resources/pyrt/zhima-pyrt.exe"
-OUT = r"D:/pyrt_rebuild/zhima-pyrt-switch-stale.exe"
-SRC = r"D:\pylingual_out\decompiled_collect.py"
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+import patch_custom_v4 as v4
+from patch_io import env_path, write_output
+
+EXE = env_path('EXE', r"C:/Users/Administrator/AppData/Local/Programs/回声工作台-veb354419c1/回声工作台/zhima-desktop/resources/pyrt/zhima-pyrt.exe")
+OUT = env_path('OUT', r"D:/pyrt_rebuild/zhima-pyrt-switch-stale.exe")
+SRC = env_path('SRC', r"D:\pylingual_out\decompiled_collect.py")
 MOD = 'api_server.claim.runner.collect'
 
 OLD = """                if not ok:
@@ -89,7 +93,7 @@ def main():
     cookie = v4.MAGIC + struct.pack('!IIii64s', len(out) + 88, to, len(tb), pyver, pylib)
     out.extend(cookie)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    open(OUT, 'wb').write(bytes(data[:pkg_start]) + bytes(out))
+    write_output(OUT, bytes(data[:pkg_start]) + bytes(out))
     print('写出', OUT, os.path.getsize(OUT), 'PYZ magic4', new_pyz[4:8])
     print('DONE')
 
