@@ -4,8 +4,8 @@
 
 ## 安装器下载
 
-- 最新版安装器（约 180MB）：[客服小助手-改造版安装器.exe](https://github.com/Acolasiap/performance-automation/releases/latest/download/客服小助手-改造版安装器.exe)
-- 或进入 [Releases](https://github.com/Acolasiap/performance-automation/releases) 选择对应版本下载
+- 最新版安装器（180,081,265 字节）：[zhima-assistant-mod-setup-1.1.352.exe](https://github.com/Acolasiap/performance-automation/releases/latest/download/zhima-assistant-mod-setup-1.1.352.exe)
+- 或进入 [Releases](https://github.com/Acolasiap/performance-automation/releases/tag/v1.1.352) 下载
 
 > 安装器超过 GitHub 单文件 100MB 限制，以 Release 附件形式发布，不在仓库树内。
 
