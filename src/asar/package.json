@@ -1,0 +1,11 @@
+{
+  "name": "zhima-desktop",
+  "version": "3.4.3",
+  "description": "客服小助手",
+  "author": "芝麻小助手项目组",
+  "main": "build/main.js",
+  "private": true,
+  "dependencies": {
+    "electron-log": "^5.4.4"
+  }
+}

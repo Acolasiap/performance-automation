@@ -1,0 +1,1 @@
+"use strict";Object.defineProperty(exports,"__esModule",{value:true});exports.RECONCILE_INTERVAL_MS=void 0;exports.reconcileStep=reconcileStep;exports.RECONCILE_INTERVAL_MS=2e3;function reconcileStep(input){if(input.exiting)return"none";if(input.showing&&!input.visible)return"resync-show";if(!input.showing&&input.visible)return"resync-hide";return"none"}

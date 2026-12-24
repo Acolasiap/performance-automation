@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.exe
+*.asar
+*.log
+*.bak*
+*.new
+installer_build/
+_verify_final/
+_asar_inspect/
+_verify_asar2/
+_bak_bundle/
+dist/
