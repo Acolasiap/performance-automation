@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
 """监控业绩自动化新增 50 轮后暂停并汇总进度。"""
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import sqlite3, json, time, datetime, urllib.request, os
 
 import sys

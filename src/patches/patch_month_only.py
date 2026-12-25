@@ -3,6 +3,10 @@
 - 滚到已加载列表最近 30 条的最小 last_chat_time < 本月 1 日即停（本月已取全）
 - 快照只存本月条目，体积大幅缩小
 """
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import os, shutil, subprocess, hashlib
 from patch_io import env_path
 

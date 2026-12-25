@@ -14,6 +14,10 @@
     两个程序平时都开着即可，本脚本会自动完成其余步骤。
 """
 
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import sys
 import json
 import time

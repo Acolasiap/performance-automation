@@ -209,3 +209,33 @@ def rebuild_exe_tail(data, pkg_start, entries, new_pyz, pyver, pylib, magic=MAGI
     cookie = magic + struct.pack('!IIii64s', len(out) + COOKIE_LEN, to, len(tb), pyver, pylib)
     out.extend(cookie)
     return bytes(data[:pkg_start]) + bytes(out)
+
+
+def extract_named_consts(code_obj):
+    """提取模块/类代码对象顶层赋值常量 {变量名: 常量值}（仅限 LOAD_CONST 紧跟 STORE_NAME 的简单赋值）。"""
+    import dis
+    ins = list(dis.get_instructions(code_obj))
+    out = {}
+    for i, x in enumerate(ins):
+        if x.opname in ('STORE_NAME', 'STORE_GLOBAL') and i > 0 and ins[i - 1].opname == 'LOAD_CONST':
+            try:
+                hash(ins[i - 1].argval)
+                out[str(x.argval)] = ins[i - 1].argval
+            except TypeError:
+                out[str(x.argval)] = repr(ins[i - 1].argval)
+    return out
+
+
+def assert_only_named_consts_changed(before_code, after_code, allowed_names):
+    """门禁：断言补丁只允许改动 allowed_names 里的模块级常量，防止改 co_consts 共享值误伤同名常量槽（如 350 MAX_SEARCH_ROWS）。"""
+    b = extract_named_consts(before_code)
+    a = extract_named_consts(after_code)
+    allow = set(allowed_names or [])
+    diffs = []
+    for k in sorted(set(b) | set(a)):
+        if b.get(k, object()) != a.get(k, object()):
+            diffs.append((k, b.get(k), a.get(k)))
+    bad = [d for d in diffs if d[0] not in allow]
+    if bad:
+        raise AssertionError('检测到非白名单常量被改动: %s（允许改动白名单: %s）' % (bad, sorted(allow)))
+    return diffs

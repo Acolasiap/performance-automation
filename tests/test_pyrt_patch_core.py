@@ -113,3 +113,18 @@ class TestRebuild(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TestConstWhitelistGate(unittest.TestCase):
+    def test_allows_whitelisted_const_only(self):
+        b = compile('MAX_SEARCH_ROWS = 3\nERP_STEPS_PER_TICK = 3\n', '<m>', 'exec')
+        a_ok = compile('MAX_SEARCH_ROWS = 3\nERP_STEPS_PER_TICK = 30\n', '<m>', 'exec')
+        diffs = core.assert_only_named_consts_changed(b, a_ok, {'ERP_STEPS_PER_TICK'})
+        self.assertEqual(diffs, [('ERP_STEPS_PER_TICK', 3, 30)])
+
+    def test_blocks_350_shared_const_collateral_damage(self):
+        b = compile('MAX_SEARCH_ROWS = 3\nERP_STEPS_PER_TICK = 3\n', '<m>', 'exec')
+        a_bad = compile('MAX_SEARCH_ROWS = 30\nERP_STEPS_PER_TICK = 30\n', '<m>', 'exec')
+        with self.assertRaises(AssertionError) as ctx:
+            core.assert_only_named_consts_changed(b, a_bad, {'ERP_STEPS_PER_TICK'})
+        self.assertIn('MAX_SEARCH_ROWS', str(ctx.exception))

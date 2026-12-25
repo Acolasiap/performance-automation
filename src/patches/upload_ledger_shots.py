@@ -3,6 +3,10 @@
 网页输入设备号即可查到截图。支持增量（已存在的跳过）。
 用法: python upload_ledger_shots.py [--limit N]
 """
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import sys, os, json, sqlite3, base64, urllib.request, urllib.error, time
 from patch_io import env_path
 

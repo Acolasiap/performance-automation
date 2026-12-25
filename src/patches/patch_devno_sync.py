@@ -8,6 +8,10 @@
 
 基于当前运行 exe（v7）做函数级替换，其余模块保持原字节码。
 """
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import struct, marshal, zlib, os, sys
 
 _HERE = os.path.dirname(os.path.abspath(__file__))

@@ -2,6 +2,10 @@
 """人工触发：输入设备号 → 从本机台账取该单截图 → AI读图 → 写入云端案例库(guidance_cases)。
 用法: python add_case_from_ledger.py <设备号> [订单号]
 """
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import sys, os, json, sqlite3, base64, urllib.request, urllib.error
 from patch_io import env_path
 

@@ -4,6 +4,10 @@
 2) 时间窗早停（已加载最旧一条早于本月 1 日即停）
 3) 星标列表内存缓存（5 分钟 TTL，只缓存列表不缓存判定）
 """
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import os, shutil, subprocess, hashlib
 from patch_io import env_path
 

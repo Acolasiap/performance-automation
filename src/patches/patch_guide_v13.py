@@ -4,6 +4,10 @@
 覆盖捡漏误判样例中的措辞变体：
 「重新订购设备套餐」「订购新的套餐」「扫设备背面的码」「扫描设备后方二维码进入套餐订购页面」等。
 """
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import os, sys, struct, marshal, zlib, types, textwrap, hashlib
 
 _HERE = os.path.dirname(os.path.abspath(__file__))

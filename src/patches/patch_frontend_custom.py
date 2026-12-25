@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
 """前端注入：新增「自定义订单」按钮，调用 /proxy/claim-auto/leak 带 source=custom。"""
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import os
 from patch_io import env_path
 

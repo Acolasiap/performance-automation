@@ -6,6 +6,10 @@
    - 查后只刷新 last_live_check_at（不改 last_processed_at）
    - 新单判定 ts > last_processed_at + 5（原 +60 在 9571091774 恰好 60 秒时失效）
 """
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import os, sys, struct, marshal, zlib, hashlib, textwrap, json
 _HERE = os.path.dirname(os.path.abspath(__file__))
 if _HERE not in sys.path:

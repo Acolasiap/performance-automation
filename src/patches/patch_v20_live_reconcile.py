@@ -8,6 +8,10 @@ v20 每轮按 last_chat_ms 降序取本月冷却态(renewing/waiting/invalid)前
 且未登记的订单即回炉 pending（last_processed_at=now+3600 防云端覆盖，写 outbox）。
 每轮最多 8 台 ≈ 23 秒，不积压、不动 done/hit、不动非本月客户。
 """
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import os, sys, struct, marshal, zlib, hashlib, textwrap
 _HERE = os.path.dirname(os.path.abspath(__file__))
 if _HERE not in sys.path:

@@ -1,4 +1,8 @@
 
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 from patch_io import env_path# -*- coding: utf-8 -*-
 """前端证据图：自定义收款（订单号 zb 开头）跳过展开订单卡，只截聊天+客户资料。"""
 P = env_path('P', r"D:\asar_custom_work\modules\automation.bundle.js")

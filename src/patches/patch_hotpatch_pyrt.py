@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
 """修复 pyrt 热更：zhima-pyrt.exe 为 onedir 模式，需补齐 _internal 依赖并覆盖 exe（不删目录）。"""
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import subprocess
 from patch_io import env_path
 

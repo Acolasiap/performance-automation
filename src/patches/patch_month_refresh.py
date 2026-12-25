@@ -5,6 +5,10 @@
 - 只滚本月 4 页（list_total≈95），连续 3 次无新增 / 20 页上限
 - 删除 __arStarCache 命中分支与写入（避免旧列表漏新增客户）
 """
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import os, sys
 from patch_io import env_path
 

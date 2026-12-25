@@ -4,6 +4,10 @@
 2) CAP 240→400、连续无新增 6→10，真正滚到列表尽头（覆盖全部星标）
 3) 缓存只存全量列表（>=200 条），TTL 5min→60s，命中时仍合并实时首页
 """
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import os, shutil, subprocess, hashlib
 from patch_io import env_path
 

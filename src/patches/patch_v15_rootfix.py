@@ -7,6 +7,10 @@
   - put_device_query 拒写拒推，get_device_query 拒读；
   - skip_openids 把 renewing/waiting 由永久终态改为 6 小时冷却，过期按最旧优先每轮放回 ≤30 个 pending。
 """
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import os, sys, struct, marshal, zlib, hashlib, textwrap, json
 
 _HERE = os.path.dirname(os.path.abspath(__file__))

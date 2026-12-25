@@ -5,6 +5,10 @@
 冷却态：renewing / waiting / invalid —— 6h 冷却，过期按最旧优先每轮放回 ≤30 个 pending。
 解决「判定后才下新单」被 invalid 终态永久盖住的问题（如 9704041721）。
 """
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import os, sys, struct, marshal, zlib, hashlib, textwrap, json
 
 _HERE = os.path.dirname(os.path.abspath(__file__))

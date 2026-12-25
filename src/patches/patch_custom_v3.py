@@ -10,6 +10,10 @@
 
 用 D:/py312/python.exe 运行（必须与 pyrt 的 3.12 一致）。
 """
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import struct, marshal, zlib, os, sys
 from patch_io import env_path, write_output
 from tests.pyrt_patch_core import parse_exe, find_code, replace_code, extract_func

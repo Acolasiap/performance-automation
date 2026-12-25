@@ -4,6 +4,10 @@
 - 后续轮次直接复用快照 + 合并实时首页，不再每轮重滚 2873 条
 - 不再用 CAP=400 截断，按「本月 + skip_ids」过滤后一次返回全部活跃星标
 """
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import os, shutil, subprocess, hashlib
 from patch_io import env_path
 

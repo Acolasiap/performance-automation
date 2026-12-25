@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
 """修正：删除 response_second 排序下无效的时间早停，滚到列表真正到底并写完整快照。"""
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import os, shutil, subprocess, hashlib
 from patch_io import env_path
 

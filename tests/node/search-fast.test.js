@@ -15,7 +15,7 @@ function extract(src, startMarker, endMarker) {
   return src.slice(a, b);
 }
 
-const fnCode = extract(src, 'function __arStore(){', 'function ye(e,t){');
+const fnCode = extract(src, 'function __arStore(){', 'function __findChatContent(){') + '\n' + extract(src, 'async function __weLegacy(e){', 'function ye(e,t){');
 
 function makeSandbox(opts) {
   const state = {
@@ -84,7 +84,7 @@ function makeSandbox(opts) {
   // he() 返回最新行 DOM 列表（允许测试中动态替换 opts.domRows）
   sb.he = () => (opts.domRows || []).map((name, idx) => ({ __text: name, __idx: idx }));
   vm.createContext(sb);
-  vm.runInContext(fnCode + '\n;globalThis.__we=we;globalThis.__ge=ge;', sb);
+  vm.runInContext(fnCode + '\n;globalThis.__we=__weLegacy;globalThis.__ge=__geLegacy;', sb);
   return { sb, store, state, subs };
 }
 
@@ -190,7 +190,7 @@ test('ge: DOM 一直不同步则超时返回 ok:false', async () => {
 });
 
 test('ge 源码超时常量已由 12e3 降为 7e3（含 300ms 静默窗）', () => {
-  const geSrc = extract(src, 'function ge(e,t=""){', 'function ye(e,t){');
+  const geSrc = extract(src, 'function __geLegacy(e,t=""){', 'function ye(e,t){');
   assert.ok(geSrc.includes(',7e3,100)'));
   assert.ok(!geSrc.includes('12e3'));
 });

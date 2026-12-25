@@ -7,6 +7,10 @@
   2. 用 Python 3.12 运行本脚本：D:/py312/python.exe restore_after_update.py
   3. core 业绩程序需打开（提供注入脚本）
 """
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import struct, marshal, zlib, os, sys, types, shutil, subprocess
 from patch_io import env_path, write_output
 

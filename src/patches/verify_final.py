@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
 """最终版全面核实：从最终 exe 提取所有改动模块，检查关键函数完整性。"""
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import struct, marshal, zlib, os, types, json
 from patch_io import env_path
 

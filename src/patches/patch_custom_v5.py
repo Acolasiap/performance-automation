@@ -4,6 +4,10 @@
 基于 v4 exe，函数级替换 verdict._record_verdict：
 custom 时若有含支付链接的 guide_candidate，直接判 guided=true，不走 jev AI。
 """
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import struct, marshal, zlib, os, types, textwrap, re
 from patch_io import env_path, write_output
 from tests.pyrt_patch_core import parse_exe, find_code, replace_code, extract_func

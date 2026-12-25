@@ -5,6 +5,10 @@
 1. custom_bridge 追加 upload_screenshot_async（后台线程上传，不阻塞提交）
 2. submit._finish_submit 函数级替换：成功状态(registered/double)时触发上传
 """
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import struct, marshal, zlib, os, types, textwrap, re
 from patch_io import env_path, write_output
 from tests.pyrt_patch_core import parse_exe, find_code, replace_code, extract_func

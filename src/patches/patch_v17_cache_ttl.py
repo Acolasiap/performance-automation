@@ -5,6 +5,10 @@ v15 已禁止负向结论缓存；但正向 available 缓存同样会「漏掉�
 （9704041721：01:45 缓存只有 01:39 旧单，01:53 新单被云端旧缓存回灌盖住，重复判 invalid_after_order）。
 把 get_device_query 的有效 TTL 硬封顶 600 秒，任何来源（本机/云端）的旧缓存都自动失效并实时查单。
 """
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import os, sys, struct, marshal, zlib, hashlib, textwrap, json
 
 _HERE = os.path.dirname(os.path.abspath(__file__))

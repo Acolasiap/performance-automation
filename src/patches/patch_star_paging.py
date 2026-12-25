@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
 """前端收集改造：星标列表有界滚动加载全部页（最多 12 轮 / 240 条），解决只读首页 30 条漏客户。"""
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import os, shutil, subprocess, hashlib
 from patch_io import env_path
 

@@ -15,6 +15,10 @@
 5. submit._submit_claim: 提交体分支（函数级替换，用新源码编译）
 6. evidence._on_prepare_evidence: custom 不要求 card（函数级替换）
 """
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import struct, marshal, zlib, os, types, dis
 from patch_io import env_path
 from tests.pyrt_patch_core import parse_exe, find_code, replace_code, extract_func

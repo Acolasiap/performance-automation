@@ -2,6 +2,10 @@
 """v14：screen_device 不缓存 DECISION_CLOSED / DECISION_NO_ORDER（无窗口内订单）。
 避免客户后续下新单时 6 小时缓存仍返回旧「无订单」结论。
 """
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import os, sys, struct, marshal, zlib, hashlib, textwrap
 
 _HERE = os.path.dirname(os.path.abspath(__file__))

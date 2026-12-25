@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
 """任务状态栏改为 Tab 切换：业绩自动化 / 捡漏 / 自定义订单。"""
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import os
 from patch_io import env_path
 

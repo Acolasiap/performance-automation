@@ -7,6 +7,10 @@
    命中明确引导话术 → 直接 guided=true (probability=1.0, error=deterministic_guide)；
    未命中 → 仍走原 AI 判定。
 """
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import os, sys, struct, marshal, zlib, types, textwrap, hashlib
 
 

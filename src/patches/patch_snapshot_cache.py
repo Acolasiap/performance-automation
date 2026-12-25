@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
 """快照缓存放宽：加载过 >=200 条即写快照，命中时按 30 分钟 TTL 复用并合并实时首页。"""
+import os as _self_os, sys as _self_sys
+_self_dir = _self_os.path.dirname(_self_os.path.abspath(__file__))
+if _self_dir not in _self_sys.path:
+    _self_sys.path.insert(0, _self_dir)
 import os, shutil, subprocess, hashlib
 from patch_io import env_path
 
