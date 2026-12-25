@@ -11,6 +11,7 @@
  const n=new Set(t),o=new Set,i=[];let a=0,c=0,pg=0;const _nw=new Date();
  for(;c<3&&pg<20;){pg++;const all=w(r);a=Math.max(a,all.length);for(const r of all){const t=A(r);if(!t||"::"===t||o.has(t))continue;o.add(t);const aa=String(r.openid||"");if(aa&&!n.has(aa)){var cc=C(r),tm=Number(cc.last_chat_time_ms)||0;if(tm>0){var dt=new Date(tm);if(dt.getFullYear()!==_nw.getFullYear()||dt.getMonth()!==_nw.getMonth())continue}i.push(cc)}}c=await T(r)?0:c+1}
  try{window.__arStarCache=null;localStorage.removeItem('__arStarCache')}catch(_){}
+ try{var _sid=[];for(var _si=0;_si<i.length;_si++){_sid.push(String((i[_si]||{}).openid||''))}window.__arStarIds={at:Date.now(),ids:_sid};try{localStorage.setItem('__arStarIds',JSON.stringify(window.__arStarIds))}catch(_se){}}catch(_se){}
  if(typeof window.__AR_SEARCH_BACKFILL__==='function'){
   try{
    var extra=await window.__AR_SEARCH_BACKFILL__(16,Array.from(n));
@@ -101,6 +102,7 @@ async function ae(e,t,r,n=""){try{await __AR_SHOT_GATE__(e,n)}catch(_g){}try{awa
   var searchHash='#/search?wechatapp_id=506998';
   var chatHash='#/chat/receive?wechatapp_id=506998&type=2';
   var exSet=null;if(excludeOpenids&&excludeOpenids.length){exSet={};for(var q0=0;q0<excludeOpenids.length;q0++)exSet[excludeOpenids[q0]]=1}
+  try{var _sj=JSON.parse(localStorage.getItem('__arStarIds')||'null');if(_sj&&Array.isArray(_sj.ids)&&Date.now()-Number(_sj.at||0)<21600000){exSet=exSet||{};for(var _sk=0;_sk<_sj.ids.length;_sk++){var _sv=String(_sj.ids[_sk]||'');if(_sv){exSet[_sv]=1;if(_sv.indexOf('.')>0)exSet[_sv.split('.')[0]]=1}}}}catch(_se){}
   var out=[];
   var deadline=Date.now()+900000;
   try{
