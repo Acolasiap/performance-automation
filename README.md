@@ -1,19 +1,19 @@
 # 业绩捡单自动化（改造版）
 
-当前版本：**1.1.365** · 基线：官方 3.4.3 + 全量改造补丁
+当前版本：**1.1.366** · 基线：官方 3.4.3 + 全量改造补丁
 
 ## 安装器下载
 
-- 最新版安装器（180,082,668 字节）：[zhima-assistant-mod-setup-1.1.365.exe](https://github.com/Acolasiap/performance-automation/releases/latest/download/zhima-assistant-mod-setup-1.1.365.exe)
-- 或进入 [Releases](https://github.com/Acolasiap/performance-automation/releases/tag/v1.1.365) 下载
+- 最新版安装器（180,082,668 字节）：[zhima-assistant-mod-setup-1.1.366.exe](https://github.com/Acolasiap/performance-automation/releases/latest/download/zhima-assistant-mod-setup-1.1.366.exe)
+- 或进入 [Releases](https://github.com/Acolasiap/performance-automation/releases/tag/v1.1.366) 下载
 
 > 安装器超过 GitHub 单文件 100MB 限制，以 Release 附件形式发布，不在仓库树内。
 
 ## 当前状态
 
 - pyrt md5：`7a3a6c69fb5d99e856c876c7170cf49a`
-- app.asar md5：`c711823039bada90e817c0cdfaaff4df`
-- 安装器 md5：`3a026014fd626ac759261897afc0f64b`
+- app.asar md5：`c85669ea4e381aafb769621cf4e0b87d`
+- 安装器 md5：`6db35d78a8193c864fcd75c09186711c`
 
 ## 目录结构
 
@@ -29,7 +29,7 @@
 
 ## 阅读顺序
 
-1. [项目总结.md](./项目总结.md) —— 唯一总账（系统架构、提交规则与铁律、踩坑清单、1.1.126–1.1.359 版本全表、运行事件、数据快照）
+1. [项目总结.md](./项目总结.md) —— 唯一总账（系统架构、提交规则与铁律、踩坑清单、1.1.126–1.1.366 版本全表、运行事件、数据快照）
 2. [更新规范.md](./更新规范.md) —— 贡献与发布规则：**任何改动完成后，必须更新 `项目总结.md` 并提交到本仓库，才算完成**
 
 ## 关键文档
