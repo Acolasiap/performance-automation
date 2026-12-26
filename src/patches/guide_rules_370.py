@@ -105,6 +105,18 @@ def _ar_is_non_guide_text_370(c):
 
 # 自包含嵌套函数源码（freevars 必须为 ()，外层只用 str/any 内置名）
 # 注意：_is_confirmed_guide 与 _is_explanatory 内部各自内联同一套非引导判断，避免引用外层闭包变量。
+# 1.1.375 否定陈述动作片段消费（同源生成给 _is_confirmed_guide / _is_explanatory / judge_guidance 三处共用）
+# 原则：只消费「陈述否定词 + (再/重新) + 交易动词」直接绑定的动作片段（如 没有订购/还没付款/未下单），
+# 不抹「套餐没有了」中修饰名词状态的「没有」；抹完后剩余文本再判 _ng 与正向词，避免否定句里的「订购套餐」子串误判引导。
+def _neg_consume_inline(var_name):
+    # 局部 import re（存局部变量 _re，不引入闭包 freevars，不改变外层函数 co_code/cellvars）
+    return f"""
+                        import re as _re
+                        _neg_re = r'(?:还没有|没有|还没|尚未|并未|不需要|无需|不用|不必|不要|无|未|没)(?:再|重新|去)?(?:(?:订购|续费|充值|下单|付款|支付|购买|缴费|扫码|订购|买)\\s*)+'
+                        _c_eff = _re.sub(_neg_re, ' ', {var_name}).strip()
+"""
+
+
 def _predicate_body_inline(prefix):
     # 返回内联代码片段，结果写入变量 _ng（bool），引号剥离后文本在 _c
     neg_t = repr(NEG_HARD_370)
@@ -123,16 +135,19 @@ def _predicate_body_inline(prefix):
                                     break
                                 _c = _c[:_a] + _c[_b + 1:]
                         _c = _c.strip()
+{_neg_consume_inline("_c")}
                         _ng = True
-                        if _c:
+                        if _c and any(x in _c for x in {neg_o}):
+                            _ng = True
+                        elif not _c_eff:
+                            _ng = True
+                        elif _c_eff:
                             _ng = False
-                            if any(x in _c for x in {neg_t}):
+                            if any(x in _c_eff for x in {neg_t}):
                                 _ng = True
-                            elif any(x in _c for x in {neg_o}):
+                            elif any(x in _c_eff for x in {tut_t}) and not any(s in _c_eff for s in {st_o}):
                                 _ng = True
-                            elif any(x in _c for x in {tut_t}) and not any(s in _c for s in {st_o}):
-                                _ng = True
-                            elif not any(w in _c for w in {act_t}):
+                            elif not any(w in _c_eff for w in {act_t}):
                                 _ng = True
 '''
 
@@ -144,10 +159,10 @@ SRC_IS_CONFIRMED_GUIDE = (
                         if _ng:
                             return False
                         _pos = {repr(POS_370)}
-                        if any((x in _c for x in _pos)):
+                        if any((x in _c_eff for x in _pos)):
                             return True
-                        if '套餐到期' in _c or '到期了' in _c or '快到期' in _c or '流量用完' in _c or '使用完了' in _c or '停机' in _c:
-                            if any((x in _c for x in ('重新订购', '订购套餐', '订购即可', '进行订购', '续费', '充值', '再买', '下单', '扫码订购', '扫码充值', '扫码支付'))):
+                        if '套餐到期' in _c_eff or '到期了' in _c_eff or '快到期' in _c_eff or '流量用完' in _c_eff or '使用完了' in _c_eff or '停机' in _c_eff:
+                            if any((x in _c_eff for x in ('重新订购', '订购套餐', '订购即可', '进行订购', '续费', '充值', '再买', '下单', '扫码订购', '扫码充值', '扫码支付'))):
                                 return True
                         return False
 '''
@@ -163,6 +178,8 @@ SRC_IS_EXPLANATORY = (
 
 # judge_guidance：argcount=2（candidates, context=None），freevars=()，模块级。
 # 过滤规则与上面完全同源生成，打分主体逐行复刻原字节码逻辑。
+_jg_neg_inline = "\n".join((ln[16:] if ln.strip() else "") for ln in _neg_consume_inline("_c").strip("\n").splitlines())
+
 _jg_filter_body = f'''
     _cands_in = list(candidates or [])
     _kept = []
@@ -176,16 +193,19 @@ _jg_filter_body = f'''
                     break
                 _c = _c[:_a] + _c[_b + 1:]
         _c = _c.strip()
+{_jg_neg_inline}
         _ng = True
-        if _c:
+        if _c and any(x in _c for x in {repr(NEG_ORDER_370)}):
+            _ng = True
+        elif not _c_eff:
+            _ng = True
+        elif _c_eff:
             _ng = False
-            if any(x in _c for x in {repr(NEG_HARD_370)}):
+            if any(x in _c_eff for x in {repr(NEG_HARD_370)}):
                 _ng = True
-            elif any(x in _c for x in {repr(NEG_ORDER_370)}):
+            elif any(x in _c_eff for x in {repr(TUT_MARKERS_370)}) and not any(s in _c_eff for s in {repr(STRONG_ORDER_370)}):
                 _ng = True
-            elif any(x in _c for x in {repr(TUT_MARKERS_370)}) and not any(s in _c for s in {repr(STRONG_ORDER_370)}):
-                _ng = True
-            elif not any(w in _c for w in {repr(ACTION_WORDS_370)}):
+            elif not any(w in _c_eff for w in {repr(ACTION_WORDS_370)}):
                 _ng = True
         if not _ng:
             _kept.append(_m)
@@ -274,4 +294,7 @@ GOLDEN_CASES = [
      '亲亲，您的套餐快到期了，请及时充值以免影响使用'),
     ('pos_qr_order', '二维码进行订购',
      '亲，直接扫描二维码进行订购就可以使用了'),
+    # —— 1.1.375 用户拍板追加（只增不改：保留上方全部原案例原文不动） ——
+    ('neg_80609259_no_order_stmt', '80609259 这边看到是没有订购套餐呢（否定陈述，内含子串订购套餐被误豁免）',
+     '这边看到是没有订购套餐呢'),
 ]
