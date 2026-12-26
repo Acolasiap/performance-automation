@@ -223,11 +223,12 @@ def _run_body(fn_goto, fn_col, fn_ssf, fn_fh):
         assert ('oidB.476803', '506998') in e4._switch_fail_cd, 'cooldown missing on search failure'
         assert e4.dropped == 1 and e4.bumps == ['failed'], f'bumps wrong: {e4.bumps}'
 
-    # 非回退标记的普通搜索失败仍走原 manual 分支（原行为未误伤）
+    # 1.1.374 用户拍板「转人工完全自动化」：原「非回退普通搜索失败落 manual」旧口径被取代，统一落 failed + 冷却自动重试、永不落 manual
     e4b = EngineStub()
     cu = CustomerRefStub(openid='oidC.476803', device_nos=['12345'])
     fn_ssf(e4b, TaskStub(cu, detail={}), 'search_not_found', 'nf')
-    assert e4b.settled[0][1] == 'manual' and not getattr(e4b, '_switch_fail_cd', None)
+    assert e4b.settled[0][1] == 'failed' and e4b.settled[0][1] != 'manual', f'must never settle manual: {e4b.settled}'
+    assert ('oidC.476803', '506998') in getattr(e4b, '_switch_fail_cd', {}), 'fallback search failure must have cooldown'
 
     # 5. _finish_search_handoff 本人硬闸：main_goto_failed 非本人拒绝交接；本人正常交接；非 main_goto_failed 原跨应用逻辑不动
     e5 = EngineStub()
