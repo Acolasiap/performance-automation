@@ -1,19 +1,19 @@
 # 业绩捡单自动化（改造版）
 
-当前版本：**1.1.369** · 基线：官方 3.4.3 + 全量改造补丁
+当前版本：**1.1.370** · 基线：官方 3.4.3 + 全量改造补丁
 
 ## 安装器下载
 
-- 最新版安装器（180,092,452 字节）：[zhima-assistant-mod-setup-1.1.369.exe](https://github.com/Acolasiap/performance-automation/releases/latest/download/zhima-assistant-mod-setup-1.1.369.exe)
-- 或进入 [Releases](https://github.com/Acolasiap/performance-automation/releases/tag/1.1.369) 下载
+- 最新版安装器（180,097,771 字节）：[zhima-assistant-mod-setup-1.1.370.exe](https://github.com/Acolasiap/performance-automation/releases/latest/download/zhima-assistant-mod-setup-1.1.370.exe)
+- 或进入 [Releases](https://github.com/Acolasiap/performance-automation/releases/tag/1.1.370) 下载
 
 > 安装器超过 GitHub 单文件 100MB 限制，以 Release 附件形式发布，不在仓库树内。
 
 ## 当前状态
 
-- pyrt md5：`0b0d58e56fc0c77aae4b9c723139b703`
+- pyrt md5：`69d4b51d808e8d30fb43277a5a18570b`
 - app.asar md5：`91270dca91e733f16219713467cc498f`
-- 安装器 md5：`c4627f763d2718efc3ccaf1b10dcb313`
+- 安装器 md5：`3bd39f596991bac1924693cbe6b8455f`
 
 ## 目录结构
 
