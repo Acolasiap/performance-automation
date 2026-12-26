@@ -319,7 +319,7 @@ g.AR_resumeMainWorking376=resumeMainWorking;
         var wl=!!(run&&run.mode==='leak'&&run.status==='running'&&window.__AR_TS_SOURCE__!=='custom');
         var wc=!!(run&&run.mode==='leak'&&run.status==='running'&&window.__AR_TS_SOURCE__==='custom');
         var _scopeF=String(((_curF||run&&run.filters||{}).scope)||'');
-        var _pkPend=false;try{var _pkT=Number(localStorage.getItem('__arPickupPending')||0);_pkPend=_pkT>0&&(Date.now()-_pkT)<1200000}catch(_e){}
+        var _pkPend=false;try{var _pkT=Number(localStorage.getItem('__arPickupPending')||0);var _jR377=localStorage.getItem('__arPickupJob377');if(_jR377){var _j377=JSON.parse(_jR377);var _jhb377=Number((_j377&&(_j377.hb||_j377.startedAt))||0);_pkPend=!!(_jhb377>0&&(Date.now()-_jhb377)<35000);}else{_pkPend=_pkT>0&&(Date.now()-_pkT)<1200000;}}catch(_e){}
         var wp=_pkPend||!!(run&&run.mode==='recheck'&&run.status==='running'&&_scopeF==='pickup');
         var ca=0,cl=0,cc=0,cp=0,n=new Date();
         var _hasToday=!!(d&&typeof d.today_registered==='number');
@@ -339,6 +339,22 @@ g.AR_resumeMainWorking376=resumeMainWorking;
           if(_hasToday)ca=Math.max(0,d.today_registered-cp-cl-cc);
         }
         set('auto',wa,ca);set('leak',wl,cl);set('custom',wc,cc);set('pickup',wp,cp);
+        try{
+          var _stP377=document.getElementById('ar-ts-pickup-state');
+          if(_stP377){
+            if(_pkPend){
+              var _lpTxt='';
+              try{var _lp=JSON.parse(localStorage.getItem('__arPickupLiveProg')||'null');if(_lp){var _pg=Number(_lp.pages||0),_fd=Number(_lp.found||0);if(_lp.phase==='query')_lpTxt='（第 '+_pg+' 页，已找到 '+_fd+' 个候选）';else if(_lp.phase==='filtering')_lpTxt='（整理候选 '+_fd+' 个）';else if(_lp.phase==='submitting_recheck')_lpTxt='（正在提交候选到后端）';else _lpTxt='（准备实时星标排除集…）';}}catch(_e2){}
+              _stP377.textContent='查客户中';_stP377.style.color='#0ea5e9';
+              _stP377.title='尾量补漏正在搜索页查询候选客户'+_lpTxt+'。防看门狗回收保护已开启，查询完成后自动进入后端登记。';
+            }else if(wp){
+              _stP377.textContent='工作中';_stP377.style.color='#4ade80';
+              _stP377.title='尾量补漏后端正在逐客户筛查/判定/登记，右侧数字为今日补漏登记成功数。';
+            }else{
+              _stP377.title='尾量补漏当前空闲';
+            }
+          }
+        }catch(_e3){}
         try{
           var _stA=document.getElementById('ar-ts-auto-state'),_dtA=document.getElementById('ar-ts-auto-dot');
           if(_stA){
@@ -418,8 +434,7 @@ g.AR_resumeMainWorking376=resumeMainWorking;
     fetch('http://localhost:9900/proxy/claim-auto/status',{headers:h,cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
       if(d&&d.run&&d.run.status==='running'){if(window.AR_toast)window.AR_toast('业绩自动化正在运行，请先暂停再点尾量补漏','info');return}
       try{localStorage.removeItem('__arPickupResult')}catch(_){}
-      localStorage.setItem('__arPickupReq',String(Date.now()));
-      try{localStorage.setItem('__arPickupPending',String(Date.now()))}catch(_){}
+      try{var _pkNow=Date.now();localStorage.removeItem('__arPickupJob377');localStorage.setItem('__arPickupJob377',JSON.stringify({id:'pk_'+_pkNow,req:_pkNow,phase:'query',startedAt:_pkNow,hb:_pkNow,owner:'',attempts:0}));localStorage.setItem('__arPickupReq',String(_pkNow));localStorage.setItem('__arPickupPending',String(_pkNow));localStorage.setItem('__arPickupLiveProg',JSON.stringify({phase:'queued',at:_pkNow}));}catch(_e){}
       if(window.AR_toast)window.AR_toast('尾量补漏：正在打开自动化窗口并查询当月客户（约 10 分钟，期间卡片显示工作中）…','info');
       fetch('http://localhost:9900/proxy/claim-auto/window',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'open'})}).catch(function(){});
     }).catch(function(err){if(window.AR_toast)window.AR_toast('尾量补漏失败:'+err.message,'error')});

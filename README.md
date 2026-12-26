@@ -1,19 +1,21 @@
 # 业绩捡单自动化（改造版）
 
-当前版本：**1.1.376** · 基线：官方 3.4.3 + 全量改造补丁
+当前版本：**1.1.377** · 基线：官方 3.4.3 + 全量改造补丁
 
 ## 安装器下载
 
-- 最新版安装器（180,358,521 字节）：[zhima-assistant-mod-setup-1.1.376.exe](https://github.com/Acolasiap/performance-automation/releases/download/v1.1.376/zhima-assistant-mod-setup-1.1.376.exe)
-- 或进入 [Releases](https://github.com/Acolasiap/performance-automation/releases/tag/v1.1.376) 下载
+- 最新版安装器（180,361,897 字节）：[zhima-assistant-mod-setup-1.1.377.exe](https://github.com/Acolasiap/performance-automation/releases/download/v1.1.377/zhima-assistant-mod-setup-1.1.377.exe)
+- 或进入 [Releases](https://github.com/Acolasiap/performance-automation/releases/tag/v1.1.377) 下载
 
 > 安装器超过 GitHub 单文件 100MB 限制，以 Release 附件形式发布，不在仓库树内。
 
 ## 当前状态
 
-- pyrt md5：`d22fa75e9953f23f587b78fd5b1a093c`
+- pyrt md5：`d22fa75e9953f23f587b78fd5b1a093c`（沿用 1.1.376）
+- automation.bundle.js md5：`8541153107f1777b628a0ae400bc838e`
+- plugin.bundle.js md5：`d06447555a75520538b4d2cf31d72308`
 - app.asar md5：`749ff7b6f47ae13ccace7719b8fd47f6`
-- 安装器 md5：`7100807b79f6ace95c9fd3d8382367e2`
+- 安装器 md5：`175b30d87d26191e6d5f0222ebe6bddd`
 
 ## 目录结构
 
