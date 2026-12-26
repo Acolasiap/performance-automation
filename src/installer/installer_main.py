@@ -160,7 +160,7 @@ def main():
     with zipfile.ZipFile(zip_path) as z:
         z.extractall(target)
     reset_pool_once()
-    # 1.1.375 同步热更目录防旧版残留：覆盖 zhima-hotpatch 下的 pyrt 与 automation.bundle.js 及 VERSION
+    # 1.1.376 同步热更目录防旧版残留：覆盖 zhima-hotpatch 下的 pyrt、automation.bundle.js、plugin.bundle.js 及 VERSION
     try:
         _appd = os.environ.get('APPDATA') or os.path.join(os.path.expanduser('~'), 'AppData', 'Roaming')
         _hpdir = os.path.join(_appd, 'zhima-desktop', 'zhima-hotpatch')
@@ -168,26 +168,29 @@ def main():
         _mod_dest_dir = os.path.join(_hpdir, 'modules')
         os.makedirs(_pyrt_dest_dir, exist_ok=True)
         os.makedirs(_mod_dest_dir, exist_ok=True)
-        import shutil as _sh375
+        import shutil as _sh376
         _src_pyrt = os.path.join(target, 'resources', 'pyrt', 'zhima-pyrt.exe')
-        _src_auto = os.path.join(target, 'payload_staging_375', 'automation.bundle.js')
+        _stg376 = os.path.join(target, 'payload_staging_376')
         if os.path.isfile(_src_pyrt):
-            _sh375.copy2(_src_pyrt, os.path.join(_pyrt_dest_dir, 'zhima-pyrt.exe.new375'))
-            os.replace(os.path.join(_pyrt_dest_dir, 'zhima-pyrt.exe.new375'), os.path.join(_pyrt_dest_dir, 'zhima-pyrt.exe'))
-        if os.path.isfile(_src_auto):
-            _sh375.copy2(_src_auto, os.path.join(_mod_dest_dir, 'automation.bundle.js.new375'))
-            os.replace(os.path.join(_mod_dest_dir, 'automation.bundle.js.new375'), os.path.join(_mod_dest_dir, 'automation.bundle.js'))
+            _sh376.copy2(_src_pyrt, os.path.join(_pyrt_dest_dir, 'zhima-pyrt.exe.new376'))
+            os.replace(os.path.join(_pyrt_dest_dir, 'zhima-pyrt.exe.new376'), os.path.join(_pyrt_dest_dir, 'zhima-pyrt.exe'))
+        for _fn376 in ('automation.bundle.js', 'plugin.bundle.js'):
+            _s376 = os.path.join(_stg376, _fn376)
+            if os.path.isfile(_s376):
+                _d376 = os.path.join(_mod_dest_dir, _fn376)
+                _sh376.copy2(_s376, _d376 + '.new376')
+                os.replace(_d376 + '.new376', _d376)
         with open(os.path.join(_hpdir, 'VERSION'), 'w', encoding='utf-8') as _vf:
-            _vf.write('1.1.375')
+            _vf.write('1.1.376')
         for _nm in ('_internal', 'bootstrap_manifest.json'):
             _sd = os.path.join(target, 'resources', 'pyrt', _nm)
             _dd = os.path.join(_pyrt_dest_dir, _nm)
             if not os.path.exists(_dd) and os.path.exists(_sd):
-                if os.path.isdir(_sd): _sh375.copytree(_sd, _dd)
-                else: _sh375.copy2(_sd, _dd)
-        print('热更目录已同步为 1.1.375（pyrt + automation.bundle.js + VERSION）')
-    except Exception as _he375:
-        print('热更目录同步跳过（不影响安装）:', _he375)
+                if os.path.isdir(_sd): _sh376.copytree(_sd, _dd)
+                else: _sh376.copy2(_sd, _dd)
+        print('热更目录已同步为 1.1.376（pyrt + automation + plugin + VERSION）')
+    except Exception as _he376:
+        print('热更目录同步跳过（不影响安装）:', _he376)
     exe = os.path.join(target, '客服小助手.exe')
     if not os.path.isfile(exe):
         print('解压后未找到客服小助手.exe'); return 1
