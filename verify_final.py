@@ -156,13 +156,16 @@ def main():
         if 'D:/upgrade_343' not in _self_sys.path:
             _self_sys.path.insert(0, 'D:/upgrade_343')
         import test_pyrt_370_guide as _g370
+        import test_pyrt_371_goto as _g371
         _n_g = _g370.run_suite(EXE)
+        _n_371 = _g371.run_suite(EXE)
         _hp = r'C:/Users/Administrator/AppData/Roaming/zhima-desktop/zhima-hotpatch/pyrt/zhima-pyrt.exe'
         if os.path.exists(_hp) and os.path.abspath(_hp) != os.path.abspath(EXE) and open(_hp, 'rb').read() != open(EXE, 'rb').read():
             _g370.run_suite(_hp)
-        chk('引导金标端到端门禁通过（356/365负面词+引号剥离+AI候选过滤+首充口径）', True, f'golden={_n_g}')
+            _g371.run_suite(_hp)
+        chk('引导金标+主轮回退冷却门禁通过（356/365负面词+AI候选过滤+首充口径+goto回退冷却）', True, f'golden={_n_g},goto_groups={_n_371}')
     except Exception as _ge:
-        chk('引导金标端到端门禁通过（356/365负面词+引号剥离+AI候选过滤+首充口径）', False, str(_ge)[:200])
+        chk('引导金标+主轮回退冷却门禁通过（356/365负面词+AI候选过滤+首充口径+goto回退冷却）', False, (type(_ge).__name__ + ': ' + str(_ge))[:200])
 
     # 汇总
     fails = [r for r in results if r[0]=='FAIL']
