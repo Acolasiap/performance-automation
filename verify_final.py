@@ -153,10 +153,21 @@ def main():
         _tests_dir = os.path.join(_self_dir, 'tests')
         if _tests_dir not in _self_sys.path:
             _self_sys.path.insert(0, _tests_dir)
+        # 历史构建脚本目录只作兜底，禁止插到最前遮蔽本项目 tests/ 与规则源
         if 'D:/upgrade_343' not in _self_sys.path:
-            _self_sys.path.insert(0, 'D:/upgrade_343')
+            _self_sys.path.append('D:/upgrade_343')
         import test_pyrt_370_guide as _g370
         import test_pyrt_371_goto as _g371
+        # 规则源自包含 + 防漂移：唯一权威为本项目 tests/guide_rules_370.py
+        import hashlib as _hl
+        _rule_local = os.path.join(_tests_dir, 'guide_rules_370.py')
+        assert os.path.exists(_rule_local), '规则源缺失：tests/guide_rules_370.py 不存在，门禁不得依赖外部目录'
+        assert os.path.dirname(os.path.abspath(_g370.rules.__file__)) == os.path.abspath(_tests_dir), (
+            '规则源被外部目录遮蔽：' + _g370.rules.__file__)
+        _rule_legacy = 'D:/upgrade_343/guide_rules_370.py'
+        if os.path.exists(_rule_legacy):
+            _md5 = lambda p: _hl.md5(open(p, 'rb').read()).hexdigest()
+            assert _md5(_rule_local) == _md5(_rule_legacy), '规则源漂移：本项目与 upgrade_343 副本不一致，禁止发版'
         _n_g = _g370.run_suite(EXE)
         _n_371 = _g371.run_suite(EXE)
         _hp = r'C:/Users/Administrator/AppData/Roaming/zhima-desktop/zhima-hotpatch/pyrt/zhima-pyrt.exe'

@@ -20,9 +20,11 @@ import marshal
 import dis
 
 _here = os.path.dirname(os.path.abspath(__file__))
+_root = os.path.dirname(_here)
+# 本项目优先：规则源 tests/guide_rules_370.py 为唯一权威，D:/upgrade_343 仅作历史构建脚本兜底，禁止遮蔽。
 _extra_paths = [
-    'D:/upgrade_343', 'D:/2026-12-04-23-31-49', 'D:/2026-12-04-23-31-49/tests',
-    _here, os.path.dirname(_here), os.path.join(os.path.dirname(_here), 'src', 'patches'),
+    _here, _root, os.path.join(_root, 'src', 'patches'),
+    'D:/upgrade_343',
 ]
 sys.path[:0] = [p for p in _extra_paths if os.path.isdir(p)]
 import patch_custom_v5 as v5

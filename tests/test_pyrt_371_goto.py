@@ -11,9 +11,12 @@ import struct
 import zlib
 import marshal
 
+# 本项目优先：D:/upgrade_343 仅作历史构建脚本兜底，禁止遮蔽本项目模块。
+_371_here = os.path.dirname(os.path.abspath(__file__))
+_371_root = os.path.dirname(_371_here)
 sys.path[:0] = [
-    'D:/upgrade_343', 'D:/2026-12-04-23-31-49', 'D:/2026-12-04-23-31-49/tests',
-    os.path.dirname(os.path.abspath(__file__)),
+    _371_here, _371_root,
+    'D:/upgrade_343',
 ]
 import patch_custom_v5 as v5
 
