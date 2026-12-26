@@ -158,6 +158,7 @@ def main():
             _self_sys.path.append('D:/upgrade_343')
         import test_pyrt_370_guide as _g370
         import test_pyrt_371_goto as _g371
+        import test_pyrt_373_leak as _l373
         # 规则源自包含 + 防漂移：唯一权威为本项目 tests/guide_rules_370.py
         import hashlib as _hl
         _rule_local = os.path.join(_tests_dir, 'guide_rules_370.py')
@@ -170,13 +171,15 @@ def main():
             assert _md5(_rule_local) == _md5(_rule_legacy), '规则源漂移：本项目与 upgrade_343 副本不一致，禁止发版'
         _n_g = _g370.run_suite(EXE)
         _n_371 = _g371.run_suite(EXE)
+        _l373.run_all(EXE)
         _hp = r'C:/Users/Administrator/AppData/Roaming/zhima-desktop/zhima-hotpatch/pyrt/zhima-pyrt.exe'
         if os.path.exists(_hp) and os.path.abspath(_hp) != os.path.abspath(EXE) and open(_hp, 'rb').read() != open(EXE, 'rb').read():
             _g370.run_suite(_hp)
             _g371.run_suite(_hp)
-        chk('引导金标+主轮回退冷却门禁通过（356/365负面词+AI候选过滤+首充口径+goto回退冷却）', True, f'golden={_n_g},goto_groups={_n_371}')
+            _l373.run_all(_hp)
+        chk('引导金标+主轮回退冷却+捡漏候选门禁通过', True, f'golden={_n_g},goto={_n_371},leak373=OK')
     except Exception as _ge:
-        chk('引导金标+主轮回退冷却门禁通过（356/365负面词+AI候选过滤+首充口径+goto回退冷却）', False, (type(_ge).__name__ + ': ' + str(_ge))[:200])
+        chk('引导金标+主轮回退冷却+捡漏候选门禁通过', False, (type(_ge).__name__ + ': ' + str(_ge))[:200])
 
     # 汇总
     fails = [r for r in results if r[0]=='FAIL']
