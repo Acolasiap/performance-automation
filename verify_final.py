@@ -163,6 +163,7 @@ def main():
         import test_pyrt_375_negation as _t375
         import test_pyrt_376_tiered_leak as _t376
         import test_pyrt_378_new_order_reconcile as _t378
+        import test_pyrt_379_refund_first_charge as _t379
         # 规则源自包含 + 防漂移：唯一权威为本项目 tests/guide_rules_370.py
         import hashlib as _hl
         _rule_local = os.path.join(_tests_dir, 'guide_rules_370.py')
@@ -180,6 +181,7 @@ def main():
         _n_375 = _t375.run_suite(EXE)
         _n_376 = _t376.run_suite(EXE)
         _n_378 = _t378.run_suite(EXE)
+        _n_379 = _t379.run_suite(EXE)
         _hp = r'C:/Users/Administrator/AppData/Roaming/zhima-desktop/zhima-hotpatch/pyrt/zhima-pyrt.exe'
         if os.path.exists(_hp) and os.path.abspath(_hp) != os.path.abspath(EXE) and open(_hp, 'rb').read() != open(EXE, 'rb').read():
             _g370.run_suite(_hp)
@@ -189,7 +191,8 @@ def main():
             _t375.run_suite(_hp)
             _t376.run_suite(_hp)
             _t378.run_suite(_hp)
-        chk('引导金标+主轮回退冷却+捡漏候选门禁通过', True, f'golden={_n_g},goto={_n_371},leak373=OK,manual374={_n_374}groups,neg375={_n_375}groups,tier376={_n_376}groups,neworder378={_n_378}groups')
+            _t379.run_suite(_hp)
+        chk('引导金标+主轮回退冷却+捡漏候选门禁通过', True, f'golden={_n_g},goto={_n_371},leak373=OK,manual374={_n_374}groups,neg375={_n_375}groups,tier376={_n_376}groups,neworder378={_n_378}groups,refundfirst379={_n_379}groups')
     except Exception as _ge:
         chk('引导金标+主轮回退冷却+捡漏候选门禁通过', False, (type(_ge).__name__ + ': ' + str(_ge))[:200])
 
